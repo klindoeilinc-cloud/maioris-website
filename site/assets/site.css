@@ -1343,3 +1343,22 @@ html.pdfv-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .js [data-reveal] .vp-stage, .js [data-reveal] .vp-ex, .js [data-reveal] .vp-case { opacity: 1; transform: none; transition: none; } }
 
 .vp-art li b { font-weight: 600; }
+
+/* barre d'inscription à la lettre MAIORIS Insights, au-dessus du pied de page */
+.nlb { background: var(--paper2); border-top: 1px solid var(--line); padding: clamp(28px, 4vw, 44px) 0; }
+.nlb-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 20px clamp(24px, 5vw, 72px); align-items: center; }
+.nlb-t { font: 600 clamp(20px, 2.2vw, 28px)/1.15 var(--sans); letter-spacing: -.03em; margin: 0; max-width: 22ch; }
+.nlb .lbl { margin-bottom: 10px; }
+.nlb-row { display: flex; gap: 10px; }
+.nlb-row input[type=email] { flex: 1 1 auto; min-width: 0; min-height: 52px; padding: 0 16px; border: 1px solid #B9B6AE; border-radius: 6px; background: #fff; font: 400 16px var(--sans); color: var(--ink); }
+.nlb-row input[type=email][aria-invalid="true"] { border-color: #B3261E; box-shadow: 0 0 0 2px rgba(179, 38, 30, .15); }
+.nlb-row .btn { flex: none; }
+.nl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.nlb-consent { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--mute); cursor: pointer; }
+.nlb-consent input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--red); }
+.nlb-consent input[aria-invalid="true"] { outline: 2px solid #B3261E; outline-offset: 2px; }
+.nlb .nl-status { margin: 10px 0 0; min-height: 1.4em; font-size: 14px; }
+.nlb .nl-status.ok { color: #0B6B3A; }
+.nlb .nl-status.err { color: #B3261E; }
+@media (max-width: 860px) { .nlb-in { grid-template-columns: 1fr; } .nlb-t { max-width: none; } }
+@media (max-width: 480px) { .nlb-row { flex-direction: column; } .nlb-row .btn { justify-content: center; } }
