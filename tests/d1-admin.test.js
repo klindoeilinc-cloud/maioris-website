@@ -119,3 +119,26 @@ test("Worker planifié : appelle la purge sur la base liée", async () => {
   await w.scheduled({}, { MAIORIS_DB: d }, { waitUntil: (p) => { pending = p; } }); await pending;
   assert.equal(one(d, "select answers_json from evaluations").answers_json, null); assert.equal(one(d, "select actor from audit_events where action = 'purge.run'").actor, "system:cron");
 });
+
+test("diagnostic Resend : réservé aux administrateurs, lecture seule, aucun secret dans la réponse", async () => {
+  await setup(); const d = migrated(), jwt = await token(), real = global.fetch, seen = [];
+  global.fetch = async (u, o) => {
+    if (String(u).includes("/cdn-cgi/access/certs")) return real(u, o);
+    seen.push([String(u), (o && o.method) || "GET", o && o.headers && o.headers.Authorization]);
+    const k = o.headers.Authorization;
+    if (String(u).endsWith("/audiences")) return k === "Bearer main" ? new Response('{"name":"restricted_api_key","message":"This API key is restricted to only send emails"}', { status: 401 }) : new Response(JSON.stringify({ data: [{ id: "aud-1" }] }), { status: 200 });
+    if (String(u).endsWith("/domains")) return k === "Bearer main" ? new Response('{"name":"restricted_api_key"}', { status: 401 }) : new Response(JSON.stringify({ data: [{ name: "maioris.net", status: "verified" }] }), { status: 200 });
+    return new Response("{}", { status: 200 });
+  };
+  const env = AENV(d, { RESEND_API_KEY: "main", RESEND_API_KEY_SITE: "site", RESEND_AUDIENCE_ID: "aud-1", CONTACT_FROM: "MAIORIS <site@maioris.net>", CONTACT_TO: "hello@maioris.net" });
+  assert.equal((await admin(env, "/api/admin/resend-check")).status, 401, "refusé sans jeton Access");
+  const r = await admin(env, "/api/admin/resend-check", { jwt });
+  assert.equal(r.status, 200);
+  const main = r.json.keys.find((k) => k.key === "principale"), site = r.json.keys.find((k) => k.key === "site");
+  assert.equal(main.audiences.can_manage_contacts, false); assert.match(main.audiences.error, /restricted to only send emails/);
+  assert.equal(site.audiences.can_manage_contacts, true); assert.deepEqual(site.audiences.configured_audience_found, [true]); assert.equal(site.domains.sender_domain_verified, true);
+  assert.equal(r.json.sender_domain, "maioris.net");
+  assert.ok(seen.every(([, m]) => m === "GET"), "lecture seule : aucune écriture chez Resend");
+  const txt = JSON.stringify(r.json); assert.ok(!/Bearer|"main"|"site"(?!,)|aud-1/.test(txt.replace(/"key":"(principale|site)"/g, "")), "aucun secret ni identifiant dans la réponse");
+  global.fetch = real;
+});
