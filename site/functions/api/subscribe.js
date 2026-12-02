@@ -4,6 +4,7 @@
  *
  * Variables d'environnement à définir dans Cloudflare Pages :
  *   RESEND_API_KEY        clé API Resend (déjà utilisée par le formulaire de contact)
+ *   RESEND_API_KEY_SITE   (facultatif) seconde clé, essayée pour les contacts si la première est refusée (par exemple clé « envoi seul »)
  *   RESEND_AUDIENCE_ID    identifiant de l'audience Resend qui reçoit les inscriptions
  *   CONTACT_FROM          expéditeur vérifié dans Resend (déjà utilisé par le formulaire de contact)
  * Optionnel :
@@ -68,18 +69,24 @@ export async function onRequestPost({ request, env }) {
 
   // API actuelle de Resend : POST /contacts avec le segment (l'ancien identifiant d'audience reste valable comme identifiant de segment).
   // Si elle refuse la demande, repli sur l'ancien appel /audiences/{id}/contacts. Aucun succès n'est annoncé sans acceptation par Resend.
-  // Un contact déjà présent (409) est un succès pour le visiteur ; tout autre refus est journalisé (statut et message de Resend, sans secret ni adresse).
-  const attempt = async (label, url, body) => {
+  // Un contact déjà présent (409) est un succès pour le visiteur ; tout autre refus est journalisé (statut et message de Resend, sans clé ni adresse).
+  // Deux clés possibles : RESEND_API_KEY, puis RESEND_API_KEY_SITE si elle existe. Une clé « envoi seul » ne peut pas gérer les contacts : la seconde est alors essayée.
+  const attempt = async (key, label, url, body) => {
     try {
-      const r = await fetch(url, { method: "POST", headers, body: JSON.stringify(body) });
+      const r = await fetch(url, { method: "POST", headers: { ...headers, Authorization: `Bearer ${key}` }, body: JSON.stringify(body) });
       if (r.ok || r.status === 409) return true;
       let msg = ""; try { const j = await r.json(); msg = String(j.message || j.name || "").slice(0, 160); } catch { /* corps vide */ }
       console.error("subscribe: refus de Resend", label, r.status, msg);
     } catch (e) { console.error("subscribe: échec réseau vers Resend", label, e && e.message); }
     return false;
   };
-  const accepted = (await attempt("contacts", "https://api.resend.com/contacts", { email, unsubscribed: false, segments: [{ id: audience }] }))
-    || (await attempt("audiences", `https://api.resend.com/audiences/${encodeURIComponent(audience)}/contacts`, { email, unsubscribed: false }));
+  const keys = [["clé principale", env.RESEND_API_KEY], ["clé site", env.RESEND_API_KEY_SITE]].filter((k, i, a) => k[1] && a.findIndex((x) => x[1] === k[1]) === i);
+  let accepted = false;
+  for (const [name, key] of keys) {
+    accepted = (await attempt(key, name + " contacts", "https://api.resend.com/contacts", { email, unsubscribed: false, segments: [{ id: audience }] }))
+      || (await attempt(key, name + " audiences", `https://api.resend.com/audiences/${encodeURIComponent(audience)}/contacts`, { email, unsubscribed: false }));
+    if (accepted) break;
+  }
   if (!accepted) return json({ ok: false, error: "subscribe" }, 502);
 
   // e-mail de bienvenue : un échec d'envoi n'annule pas l'inscription

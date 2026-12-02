@@ -121,3 +121,16 @@ test("inscription : contact déjà présent (409) = succès ; refus de Resend jo
   assert.match(all, /refus de Resend contacts 422 The segment id is invalid/); assert.match(all, /variables manquantes : RESEND_AUDIENCE_ID/);
   assert.ok(!/example\.com|Bearer|"k"/.test(all), "ni adresse ni clé dans les journaux");
 });
+
+test("inscription : si la clé principale est refusée (envoi seul), la clé du site est essayée", async () => {
+  const { onRequestPost } = await imp("api/subscribe.js");
+  const calls = []; const orig = console.error; console.error = () => {};
+  try {
+    global.fetch = async (u, o) => { const k = o.headers.Authorization; calls.push([String(u), k]); return String(u).includes("/emails") || k === "Bearer site" ? new Response("{}", { status: 200 }) : new Response('{"name":"restricted_api_key","message":"This API key is restricted to only send emails"}', { status: 401 }); };
+    let r = await onRequestPost({ request: post("/api/subscribe", { email: "g@example.com", lang: "fr", consent: true }), env: { ...env, RESEND_API_KEY: "main", RESEND_API_KEY_SITE: "site" } });
+    assert.equal(r.status, 200); assert.ok(calls.some(([u, k]) => u.endsWith("/contacts") && k === "Bearer site"), "clé du site utilisée");
+    calls.length = 0;
+    r = await onRequestPost({ request: post("/api/subscribe", { email: "h@example.com", lang: "fr", consent: true }), env: { ...env, RESEND_API_KEY: "main" } });
+    assert.equal(r.status, 502, "sans seconde clé : échec honnête");
+  } finally { console.error = orig; }
+});
