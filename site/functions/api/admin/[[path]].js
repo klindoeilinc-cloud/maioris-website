@@ -8,6 +8,7 @@
  *   GET  /api/admin/export?format=csv|json  export (tool facultatif) : journalisé
  *   POST /api/admin/erase                   { profile_id } ou { evaluation_id } : journalisé
  *   POST /api/admin/purge                   purge des données expirées : journalisé
+ *   GET  /api/admin/resend-check            diagnostic de la configuration Resend (droits de chaque clé, audience, domaine) : lecture seule, sans secret
  *   /api/admin/editorial/*                  back-office éditorial (voir _lib/editorial/admin.js)
  * Jamais de CORS : l'interface est servie par le même domaine.
  */
@@ -35,6 +36,30 @@ async function list(db, url, limitMax) {
   return (await db.prepare(sql).bind(...binds, limit).all()).results;
 }
 
+
+/** Diagnostic Resend en lecture seule : pour chaque clé configurée, droits sur les audiences, présence de l'audience configurée, domaine d'expédition. Aucune valeur secrète n'est renvoyée. */
+async function resendCheck(env) {
+  const call = async (key, path) => {
+    try { const r = await fetch("https://api.resend.com" + path, { headers: { Authorization: "Bearer " + key } }); let j = null; try { j = await r.json(); } catch { /* corps vide */ } return { status: r.status, body: j }; }
+    catch (e) { return { status: 0, body: { message: String(e && e.message || "réseau") } }; }
+  };
+  const brief = (r) => (r.status >= 200 && r.status < 300 ? null : String((r.body && (r.body.message || r.body.name)) || "").slice(0, 160));
+  const wanted = [env.RESEND_AUDIENCE_ID, env.RESEND_AUDIENCE_ID_EN].filter(Boolean), from = String(env.CONTACT_FROM || ""), domain = (/@([^>\s]+)/.exec(from) || [])[1] || "";
+  const keys = [["principale", env.RESEND_API_KEY], ["site", env.RESEND_API_KEY_SITE]].filter((k) => k[1]);
+  const out = [];
+  for (const [name, key] of keys) {
+    const au = await call(key, "/audiences"), dm = await call(key, "/domains");
+    const list = (au.body && (au.body.data || au.body.audiences)) || [];
+    out.push({
+      key: name,
+      audiences: { status: au.status, can_manage_contacts: au.status >= 200 && au.status < 300, error: brief(au), configured_audience_found: Array.isArray(list) ? wanted.map((w) => list.some((a) => a && a.id === w)) : null },
+      domains: { status: dm.status, error: brief(dm), sender_domain_verified: Array.isArray(dm.body && dm.body.data) ? dm.body.data.some((d) => d && d.name === domain && d.status === "verified") : null },
+    });
+  }
+  return { ok: true, variables: { RESEND_API_KEY: !!env.RESEND_API_KEY, RESEND_API_KEY_SITE: !!env.RESEND_API_KEY_SITE, RESEND_AUDIENCE_ID: !!env.RESEND_AUDIENCE_ID, CONTACT_FROM: !!env.CONTACT_FROM, CONTACT_TO: !!env.CONTACT_TO }, sender_domain: domain || null, keys: out,
+    reading: "can_manage_contacts doit être true pour la clé utilisée par l'inscription ; configured_audience_found doit contenir true ; sender_domain_verified doit être true." };
+}
+
 export async function onRequest({ request, env }) {
   const auth = await requireAdmin(request, env);
   if (!auth.ok) return jsonNS({ ok: false, error: auth.error }, auth.status);
@@ -48,6 +73,7 @@ export async function onRequest({ request, env }) {
   if (path.startsWith("editorial/")) return handleEditorial({ request, env, auth, path: path.slice("editorial/".length), url });
 
   if (method === "GET" && path === "me") return jsonNS({ ok: true, email: auth.email });
+  if (method === "GET" && path === "resend-check") return jsonNS(await resendCheck(env));
   if (method === "GET" && path === "stats") {
     const byTool = (await db.prepare("SELECT tool_id, COUNT(*) AS n FROM evaluations WHERE deleted_at IS NULL GROUP BY tool_id").all()).results;
     const soon = await db.prepare("SELECT COUNT(*) AS n FROM evaluations WHERE deleted_at IS NULL AND expires_at <= ?").bind(new Date(Date.now() + 30 * 86400000).toISOString()).first();
