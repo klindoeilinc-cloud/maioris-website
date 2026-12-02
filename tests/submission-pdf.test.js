@@ -118,7 +118,7 @@ test("inscription : contact déjà présent (409) = succès ; refus de Resend jo
     r = await onRequestPost({ request: post("/api/subscribe", { email: "f@example.com", lang: "fr", consent: true }), env: noAud }); assert.equal(r.status, 500);
   } finally { console.error = orig; }
   const all = logs.join("\n");
-  assert.match(all, /refus de Resend contacts 422 The segment id is invalid/); assert.match(all, /variables manquantes : RESEND_AUDIENCE_ID/);
+  assert.match(all, /refus de Resend clé principale contacts 422 The segment id is invalid/); assert.match(all, /variables manquantes : RESEND_AUDIENCE_ID/);
   assert.ok(!/example\.com|Bearer|"k"/.test(all), "ni adresse ni clé dans les journaux");
 });
 
