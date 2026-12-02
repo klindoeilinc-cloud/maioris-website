@@ -28,5 +28,7 @@ test("barre de lettre : consentement explicite non pré-coché, piège anti-robo
     assert.ok(/<label class="sr" for="nl-email">/.test(b), "libellé accessible du champ");
     assert.ok(t.includes("/assets/newsletter.js"), "script d'envoi");
     assert.ok(!/™/.test(b));
+    assert.ok(/class="nlb-chip" hidden=""/.test(b) && b.includes('href="#nlb-t"') && /class="nlb-chip-x"/.test(b), f + " : rappel mobile masquable");
+    assert.ok(!/class="nlb" data-reveal/.test(b), f + " : la barre ne dépend pas d'une animation d'apparition");
   }
 });

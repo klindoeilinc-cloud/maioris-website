@@ -7,21 +7,21 @@ import glob, html, os, re
 HERE = os.path.dirname(os.path.abspath(__file__)); SITE = os.path.join(HERE, "..", "site")
 E = lambda s: html.escape(s, quote=True)
 SKIP = ("contact.html", "partners.html", "partenaires.html", "creative-operations-intelligence", "creative-maturity-assessment", "brand-consistency-review", "brief-check", "evaluer-votre-brief", "self-assessment", "autodiagnostic", "privacy.html", "confidentialite.html", "how-engagement-works", "comment-se-deroule-une-mission")
-T = {"en": dict(lbl="MAIORIS Insights", t="One analysis a month, in your inbox.", email="Work email address", ph="Work email address", btn="Subscribe",
+T = {"en": dict(chip="Get the newsletter", chipx="Hide", lbl="MAIORIS Insights", t="One analysis a month, in your inbox.", email="Work email address", ph="Work email address", btn="Subscribe",
                 consent="I agree to receive the MAIORIS Insights newsletter (one analysis a month) at this address. I can unsubscribe at any time.", priv="Privacy policy", privf="privacy.html",
                 sending="Sending…", ok="Thank you, you are subscribed to MAIORIS Insights.", err="The subscription could not be completed. Please try again or write to hello@maioris.net.", need="Enter a valid email address and agree to receive the newsletter.", rate="Too many attempts. Please try again in an hour or write to hello@maioris.net."),
-     "fr": dict(lbl="MAIORIS Insights", t="Une analyse par mois, dans votre boîte e-mail.", email="Adresse e-mail professionnelle", ph="Adresse e-mail professionnelle", btn="S'abonner",
+     "fr": dict(chip="Recevoir la lettre", chipx="Masquer", lbl="MAIORIS Insights", t="Une analyse par mois, dans votre boîte e-mail.", email="Adresse e-mail professionnelle", ph="Adresse e-mail professionnelle", btn="S'abonner",
                 consent="J'accepte de recevoir la lettre MAIORIS Insights (une analyse par mois) à cette adresse. Je peux me désinscrire à tout moment.", priv="Politique de confidentialité", privf="confidentialite.html",
                 sending="Envoi en cours…", ok="Merci, vous êtes inscrit(e) à MAIORIS Insights.", err="L'inscription n'a pas abouti. Réessayez ou écrivez à hello@maioris.net.", need="Saisissez une adresse e-mail valide et acceptez de recevoir la lettre.", rate="Trop de tentatives. Réessayez dans une heure ou écrivez à hello@maioris.net.")}
 def bar(lang, depth):
     c = T[lang]; pref = "../" * depth
-    return ('<!--nlbar--><section aria-labelledby="nlb-t" class="nlb" data-reveal=""><div class="wrap nlb-in"><div class="nlb-txt"><p class="lbl">%s</p><h2 class="nlb-t" id="nlb-t">%s</h2></div>'
+    return ('<!--nlbar--><div class="nlb-chip" hidden=""><a class="nlb-chip-a" data-label="newsletter-chip" data-rank="soft" data-track="cta_click" href="#nlb-t">%s</a><button aria-label="%s" class="nlb-chip-x" type="button"><span aria-hidden="true">×</span></button></div><section aria-labelledby="nlb-t" class="nlb"><div class="wrap nlb-in"><div class="nlb-txt"><p class="lbl">%s</p><h2 class="nlb-t" id="nlb-t">%s</h2></div>'
             '<form class="nl-form nlb-form" data-lang="%s" data-sending="%s" data-ok="%s" data-err="%s" data-need="%s" data-rate="%s" novalidate="">'
             '<div class="nlb-row"><label class="sr" for="nl-email">%s</label><input autocomplete="email" id="nl-email" name="email" placeholder="%s" required="" type="email"/><button class="btn" type="submit">%s</button></div>'
             '<div aria-hidden="true" class="nl-hp"><label>Website<input autocomplete="off" name="website" tabindex="-1" type="text"/></label></div>'
             '<label class="nl-consent nlb-consent"><input name="consent" required="" type="checkbox"/><span>%s <a href="%s%s">%s</a>.</span></label>'
             '<p class="nl-status" role="status" aria-live="polite"></p></form></div></section><!--/nlbar-->\n') % (
-            E(c["lbl"]), E(c["t"]), lang, E(c["sending"]), E(c["ok"]), E(c["err"]), E(c["need"]), E(c["rate"]), E(c["email"]), E(c["ph"]), E(c["btn"]), E(c["consent"]), pref, c["privf"], E(c["priv"]))
+            E(c["chip"]), E(c["chipx"]), E(c["lbl"]), E(c["t"]), lang, E(c["sending"]), E(c["ok"]), E(c["err"]), E(c["need"]), E(c["rate"]), E(c["email"]), E(c["ph"]), E(c["btn"]), E(c["consent"]), pref, c["privf"], E(c["priv"]))
 n = 0
 for fp in sorted(glob.glob(os.path.join(SITE, "**", "*.html"), recursive=True)):
     rel = os.path.relpath(fp, SITE).replace(os.sep, "/")

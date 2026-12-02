@@ -13,7 +13,24 @@ let fails = 0; const ok = (c, m) => { if (!c) { fails++; console.log("  ECHEC", 
     await page.route("**/plausible.io/**", (r) => r.fulfill({ status: 200, contentType: "application/javascript", body: "" }));
     let mode = "ok";
     await page.route("**/api/subscribe", (r) => { bodies.push(JSON.parse(r.request().postData())); return mode === "ok" ? r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' }) : mode === "rate" ? r.fulfill({ status: 429, contentType: "application/json", body: '{"ok":false,"error":"rate"}' }) : r.fulfill({ status: 502, contentType: "application/json", body: '{"ok":false,"error":"subscribe"}' }); });
-    await page.goto(s.base + url); const bar = page.locator(".nlb"); await bar.scrollIntoViewIfNeeded();
+    await page.goto(s.base + url);
+    // rappel mobile : caché en haut de page, visible après défilement, caché quand la barre est visible, masquable, absent sur ordinateur
+    const chip = page.locator(".nlb-chip");
+    if (prof === "mobile") {
+      ok(await chip.isHidden(), "rappel mobile caché en haut de page");
+      await page.evaluate(() => scrollTo(0, document.body.scrollHeight * 0.45)); await page.waitForTimeout(400);
+      ok(await chip.isVisible(), "rappel mobile visible après défilement");
+      const box = await chip.boundingBox(), vw = page.viewportSize().width; ok(box.x >= 0 && box.x + box.width <= vw - 60, "rappel mobile à gauche, sans recouvrir le bouton WhatsApp");
+      await chip.locator(".nlb-chip-a").click(); await page.waitForTimeout(900);
+      ok(await page.evaluate(() => { const r = document.querySelector(".nlb").getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), "toucher le rappel amène à la barre");
+      ok(await page.evaluate(() => document.activeElement && document.activeElement.id === "nl-email"), "le champ e-mail reçoit le focus");
+      ok(await chip.isHidden(), "rappel masqué quand la barre est visible");
+      await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(200); await page.evaluate(() => scrollTo(0, document.body.scrollHeight * 0.45)); await page.waitForTimeout(400);
+      await chip.locator(".nlb-chip-x").click(); ok(await chip.isHidden(), "le rappel se masque à la demande");
+      await page.reload(); await page.evaluate(() => scrollTo(0, document.body.scrollHeight * 0.45)); await page.waitForTimeout(400);
+      ok(await chip.isHidden(), "le rappel masqué le reste pendant la visite");
+    } else ok(await chip.isHidden() || !(await chip.isVisible()), "pas de rappel sur ordinateur");
+    const bar = page.locator(".nlb"); await bar.scrollIntoViewIfNeeded();
     const T = lang === "fr" ? { need: "Saisissez une adresse e-mail valide", ok: "Merci, vous êtes inscrit(e)", err: "L'inscription n'a pas abouti", rate: "Trop de tentatives" } : { need: "Enter a valid email address", ok: "Thank you, you are subscribed", err: "could not be completed", rate: "Too many attempts" };
     ok(await bar.count() === 1 && await page.locator(".nlb input[name=consent]").isChecked() === false, "barre présente, consentement non pré-coché");
     ok(await page.locator(".nlb .nl-hp").evaluate((e) => e.getBoundingClientRect().width <= 2 && e.getBoundingClientRect().left < -1000), "piège anti-robot hors écran");
