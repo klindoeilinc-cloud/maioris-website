@@ -105,3 +105,19 @@ test("inscription : API /contacts avec segment, repli sur l'ancien appel, aucun 
   assert.equal(x.r.status, 502); assert.equal((await x.r.json()).ok, false);
   assert.ok(!x.urls.some((c) => c.u.endsWith("/emails")), "pas d'e-mail de bienvenue sans inscription");
 });
+
+test("inscription : contact déjà présent (409) = succès ; refus de Resend journalisé sans secret ni adresse", async () => {
+  const { onRequestPost } = await imp("api/subscribe.js");
+  const logs = []; const orig = console.error; console.error = (...a) => logs.push(a.join(" "));
+  try {
+    global.fetch = async (u) => (String(u).endsWith("/contacts") && !String(u).includes("/audiences/") ? new Response('{"message":"already exists"}', { status: 409 }) : new Response("{}", { status: 200 }));
+    let r = await onRequestPost({ request: post("/api/subscribe", { email: "d@example.com", lang: "fr", consent: true }), env }); assert.equal(r.status, 200);
+    global.fetch = async () => new Response('{"name":"validation_error","message":"The segment id is invalid"}', { status: 422 });
+    r = await onRequestPost({ request: post("/api/subscribe", { email: "e@example.com", lang: "fr", consent: true }), env }); assert.equal(r.status, 502);
+    const { RESEND_AUDIENCE_ID, ...noAud } = env;
+    r = await onRequestPost({ request: post("/api/subscribe", { email: "f@example.com", lang: "fr", consent: true }), env: noAud }); assert.equal(r.status, 500);
+  } finally { console.error = orig; }
+  const all = logs.join("\n");
+  assert.match(all, /refus de Resend contacts 422 The segment id is invalid/); assert.match(all, /variables manquantes : RESEND_AUDIENCE_ID/);
+  assert.ok(!/example\.com|Bearer|"k"/.test(all), "ni adresse ni clé dans les journaux");
+});

@@ -59,15 +59,27 @@ export async function onRequestPost({ request, env }) {
   }
 
   const audience = (lang === "en" && env.RESEND_AUDIENCE_ID_EN) || env.RESEND_AUDIENCE_ID;
-  if (!env.RESEND_API_KEY || !audience || !env.CONTACT_FROM) return json({ ok: false, error: "config" }, 500);
+  if (!env.RESEND_API_KEY || !audience || !env.CONTACT_FROM) {
+    console.error("subscribe: configuration incomplète, variables manquantes :", [!env.RESEND_API_KEY && "RESEND_API_KEY", !audience && (lang === "en" ? "RESEND_AUDIENCE_ID ou RESEND_AUDIENCE_ID_EN" : "RESEND_AUDIENCE_ID"), !env.CONTACT_FROM && "CONTACT_FROM"].filter(Boolean).join(", "));
+    return json({ ok: false, error: "config" }, 500);
+  }
 
   const headers = { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" };
 
   // API actuelle de Resend : POST /contacts avec le segment (l'ancien identifiant d'audience reste valable comme identifiant de segment).
   // Si elle refuse la demande, repli sur l'ancien appel /audiences/{id}/contacts. Aucun succès n'est annoncé sans acceptation par Resend.
-  const attempt = (url, body) => fetch(url, { method: "POST", headers, body: JSON.stringify(body) }).then((r) => r.ok, () => false);
-  const accepted = (await attempt("https://api.resend.com/contacts", { email, unsubscribed: false, segments: [{ id: audience }] }))
-    || (await attempt(`https://api.resend.com/audiences/${encodeURIComponent(audience)}/contacts`, { email, unsubscribed: false }));
+  // Un contact déjà présent (409) est un succès pour le visiteur ; tout autre refus est journalisé (statut et message de Resend, sans secret ni adresse).
+  const attempt = async (label, url, body) => {
+    try {
+      const r = await fetch(url, { method: "POST", headers, body: JSON.stringify(body) });
+      if (r.ok || r.status === 409) return true;
+      let msg = ""; try { const j = await r.json(); msg = String(j.message || j.name || "").slice(0, 160); } catch { /* corps vide */ }
+      console.error("subscribe: refus de Resend", label, r.status, msg);
+    } catch (e) { console.error("subscribe: échec réseau vers Resend", label, e && e.message); }
+    return false;
+  };
+  const accepted = (await attempt("contacts", "https://api.resend.com/contacts", { email, unsubscribed: false, segments: [{ id: audience }] }))
+    || (await attempt("audiences", `https://api.resend.com/audiences/${encodeURIComponent(audience)}/contacts`, { email, unsubscribed: false }));
   if (!accepted) return json({ ok: false, error: "subscribe" }, 502);
 
   // e-mail de bienvenue : un échec d'envoi n'annule pas l'inscription
