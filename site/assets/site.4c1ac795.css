@@ -292,7 +292,7 @@ ul.outcomes li { font: 600 clamp(22px, 2.3vw, 32px)/1.2 var(--sans); letter-spac
 
 /* ---------- footer ---------- */
 .ft { background: var(--ink); color: var(--on-dark); padding: 80px 0 32px; font-size: 15px; position: relative; overflow: hidden; }
-.ft::before { content: ""; position: absolute; right: -70px; bottom: -90px; width: 260px; aspect-ratio: 1; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22385%20213%201312%201311%22%20fill%3D%22%23243AFF%22%3E%3Cpath%20d%3D%22M385%20213L670%20379V1359L385%201524Z%22/%3E%3Cpath%20d%3D%22M750%20424L1024%20581L995%20606V1131L1024%201156L750%201313Z%22/%3E%3Cpath%20d%3D%22M1332%20424L1059%20581L1087%20606V1131L1059%201156L1332%201313Z%22/%3E%3Cpath%20d%3D%22M1697%20213L1412%20379V1359L1697%201524Z%22/%3E%3C/svg%3E") center / contain no-repeat; opacity: .35; }
+.ft::before { content: ""; position: absolute; right: max(var(--pad), 3vw); bottom: 118px; width: 200px; aspect-ratio: 1; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22385%20213%201312%201311%22%20fill%3D%22%23243AFF%22%3E%3Cpath%20d%3D%22M385%20213L670%20379V1359L385%201524Z%22/%3E%3Cpath%20d%3D%22M750%20424L1024%20581L995%20606V1131L1024%201156L750%201313Z%22/%3E%3Cpath%20d%3D%22M1332%20424L1059%20581L1087%20606V1131L1059%201156L1332%201313Z%22/%3E%3Cpath%20d%3D%22M1697%20213L1412%20379V1359L1697%201524Z%22/%3E%3C/svg%3E") center / contain no-repeat; opacity: .35; }
 .ft-in { position: relative; max-width: var(--w); margin: 0 auto; padding: 0 var(--pad); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; }
 .ft .logo { color: var(--on-dark); margin-bottom: 16px; }
 .ft .logo { color: #fff; }
@@ -1371,3 +1371,6 @@ html.pdfv-open { overflow: hidden; }
 .nlb-chip-x { width: 48px; min-height: 48px; background: none; border: 0; color: #fff; font: 400 24px/1 var(--sans); cursor: pointer; }
 .nlb-chip-x:focus-visible, .nlb-chip-a:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
 @media (max-width: 760px) { .nlb-chip:not([hidden]) { max-width: calc(100vw - 96px); } }
+
+/* pied de page : le symbole reste au-dessus du filet, sans le toucher */
+@media (max-width: 880px) { .ft::before { width: 120px; bottom: 130px; } }
