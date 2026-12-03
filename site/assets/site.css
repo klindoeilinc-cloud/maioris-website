@@ -431,16 +431,22 @@ body[data-page="home"] .hero::after { display: none; }
 .hero-sym .pn:nth-child(2) { --dx: 120%; animation-delay: .05s; }
 .hero-sym .pn:nth-child(3) { --dx: -120%; animation-delay: .05s; }
 .hero-sym .pn:nth-child(4) { --dx: -60%; animation-delay: .15s; }
-/* après l'ouverture : respiration lente, les deux portes centrales et les deux portes extérieures se décalent en sens inverse */
-.hero-sym .pn { animation: door 1.4s cubic-bezier(.2, .8, .2, 1) both, breathe 9s 1.8s ease-in-out infinite alternate; }
-.hero-sym .pg:nth-child(1) .pn, .hero-sym .pg:nth-child(4) .pn { --by: -5px; --bo: .92; }
-.hero-sym .pg:nth-child(2) .pn, .hero-sym .pg:nth-child(3) .pn { --by: 7px; --bo: .86; }
-.hero-sym .pg:nth-child(2) .pn { animation-delay: .05s, 2s; }
-.hero-sym .pg:nth-child(3) .pn { animation-delay: .05s, 2.4s; }
-.hero-sym .pg:nth-child(4) .pn { animation-delay: .15s, 2.2s; }
-.hero-sym .pg:nth-child(1) .pn { animation-delay: .15s, 1.8s; }
+/* après l'ouverture : chorégraphie en boucle de 12 s.
+   Les deux portes centrales s'écartent, les portes extérieures reculent à peine, une vague de lumière traverse de gauche à droite, puis tout se referme avec un léger rebond. */
+.hero-sym .pn { animation: door 1.4s cubic-bezier(.2, .8, .2, 1) both, ballet 12s var(--bd, 2s) cubic-bezier(.65, 0, .35, 1) infinite, wave 12s var(--wd, 2s) ease-in-out infinite; }
+.hero-sym .pg:nth-child(1) .pn { --ox: -24%; --bd: 2s; --wd: 2s; animation-delay: .15s, 2s, 2s; }
+.hero-sym .pg:nth-child(2) .pn { --ox: -27%; --bd: 2.08s; --wd: 2.55s; animation-delay: .05s, 2.08s, 2.55s; }
+.hero-sym .pg:nth-child(3) .pn { --ox: 27%; --bd: 2.08s; --wd: 3.1s; animation-delay: .05s, 2.08s, 3.1s; }
+.hero-sym .pg:nth-child(4) .pn { --ox: 24%; --bd: 2s; --wd: 3.65s; animation-delay: .15s, 2s, 3.65s; }
+@keyframes ballet {
+  0%, 8% { transform: none; }
+  24% { transform: translateX(var(--ox)); }
+  58% { transform: translateX(var(--ox)); }
+  74% { transform: translateX(calc(var(--ox) * -.12)); animation-timing-function: cubic-bezier(.3, 1.6, .5, 1); }
+  84%, 100% { transform: none; }
+}
+@keyframes wave { 0%, 62% { opacity: 1; } 71% { opacity: .5; } 80%, 100% { opacity: 1; } }
 .hero-sym .pg:nth-child(1) .pn { --dx: -60%; } .hero-sym .pg:nth-child(2) .pn { --dx: -120%; } .hero-sym .pg:nth-child(3) .pn { --dx: 120%; } .hero-sym .pg:nth-child(4) .pn { --dx: 60%; }
-@keyframes breathe { from { transform: none; opacity: 1; } to { transform: translateY(var(--by)); opacity: var(--bo); } }
 @keyframes door { from { opacity: 0; transform: translateX(var(--dx)) scaleY(.82); } to { opacity: 1; transform: none; } }
 .hero .thesis { animation: rise 1s cubic-bezier(.2, .8, .2, 1) both; }
 .hero .lead, .hero .note, .hero .actions, .hero .cartouche { animation: rise 1s .18s cubic-bezier(.2, .8, .2, 1) both; }
