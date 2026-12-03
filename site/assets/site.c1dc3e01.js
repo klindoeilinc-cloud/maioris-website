@@ -391,9 +391,9 @@
     pv.addEventListener("close", () => { document.documentElement.classList.remove("pdfv-open"); if (from) from.focus({ preventScroll: true }); });
   }
 
-  /* ---- mobile : rappel vers la barre de la lettre (en bas de page), masquable, sans effet quand la barre est visible ---- */
+  /* ---- rappel vers la barre de la lettre (en bas de page), masquable, sans effet quand la barre est visible ---- */
   const chip = document.querySelector(".nlb-chip"), nlb = document.querySelector(".nlb");
-  if (chip && nlb && "IntersectionObserver" in window && window.matchMedia("(max-width: 760px)").matches) {
+  if (chip && nlb && "IntersectionObserver" in window) {
     let gone = false, barSeen = false;
     try { gone = sessionStorage.getItem("nlb-chip") === "1"; } catch (e) { /* stockage indisponible */ }
     const refresh = () => { chip.hidden = gone || barSeen || window.scrollY < window.innerHeight * 0.6; };

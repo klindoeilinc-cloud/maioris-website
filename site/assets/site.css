@@ -1363,12 +1363,11 @@ html.pdfv-open { overflow: hidden; }
 @media (max-width: 860px) { .nlb-in { grid-template-columns: 1fr; } .nlb-t { max-width: none; } }
 @media (max-width: 480px) { .nlb-row { flex-direction: column; } .nlb-row .btn { justify-content: center; } }
 
-/* mobile : rappel discret vers la barre de la lettre, qui est en bas de page */
+/* rappel discret vers la barre de la lettre (ordinateur et mobile), qui est en bas de page */
 .nlb-chip { display: none; }
-@media (max-width: 760px) {
-  .nlb-chip:not([hidden]) { display: flex; align-items: stretch; position: fixed; left: 12px; bottom: 14px; z-index: 40; max-width: calc(100vw - 96px); background: var(--ink); color: #fff; border-radius: 999px; box-shadow: 0 8px 26px rgba(11, 22, 80, .35); overflow: hidden; }
-  .nlb-chip-a { display: flex; align-items: center; min-height: 48px; padding: 0 8px 0 20px; color: #fff; font: 500 15px/1 var(--sans); text-decoration: none; white-space: nowrap; }
-  .nlb-chip-a::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; margin-left: 10px; }
-  .nlb-chip-x { width: 48px; min-height: 48px; background: none; border: 0; color: #fff; font: 400 24px/1 var(--sans); cursor: pointer; }
-  .nlb-chip-x:focus-visible, .nlb-chip-a:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
-}
+.nlb-chip:not([hidden]) { display: flex; align-items: stretch; position: fixed; left: 12px; bottom: 14px; z-index: 40; background: var(--ink); color: #fff; border-radius: 999px; box-shadow: 0 8px 26px rgba(11, 22, 80, .35); overflow: hidden; }
+.nlb-chip-a { display: flex; align-items: center; min-height: 48px; padding: 0 8px 0 20px; color: #fff; font: 500 15px/1 var(--sans); text-decoration: none; white-space: nowrap; }
+.nlb-chip-a::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; margin-left: 10px; }
+.nlb-chip-x { width: 48px; min-height: 48px; background: none; border: 0; color: #fff; font: 400 24px/1 var(--sans); cursor: pointer; }
+.nlb-chip-x:focus-visible, .nlb-chip-a:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+@media (max-width: 760px) { .nlb-chip:not([hidden]) { max-width: calc(100vw - 96px); } }
