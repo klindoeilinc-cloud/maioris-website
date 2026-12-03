@@ -29,7 +29,6 @@
   /* ---- header compact au scroll ---- */
   const hd = document.querySelector(".hd");
   let lastY = window.scrollY;
-  const sym = document.querySelector(".hero-sym");
   const onScroll = () => {
     const y = window.scrollY;
     if (hd) {
@@ -38,7 +37,6 @@
       hd.classList.toggle("hide", !menuOpen && y > 240 && y > lastY + 4);
       if (y < lastY - 4) hd.classList.remove("hide");
     }
-    if (sym && !reduce && y < 1200) sym.style.transform = "translateY(" + (y * -0.12).toFixed(1) + "px)";
     lastY = y;
   };
   window.addEventListener("scroll", onScroll, { passive: true });
