@@ -471,8 +471,6 @@ a.room:hover .rn { color: #fff; }
 /* listes : flèche qui avance, apparition en cascade */
 .index em { transition: transform .3s; }
 .index a:hover em { transform: translateX(-6px); }
-.js [data-reveal] .index li, .js [data-reveal] .plan > *, .js [data-reveal] .circuit li, .js [data-reveal] .offer-row, .js [data-reveal] ul.outcomes li { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; transition-delay: calc(var(--i, 0) * 70ms); }
-.js [data-reveal].in .index li, .js [data-reveal].in .plan > *, .js [data-reveal].in .circuit li, .js [data-reveal].in .offer-row, .js [data-reveal].in ul.outcomes li { opacity: 1; transform: none; }
 
 /* conclusion : symbole en filigrane */
 .closing { position: relative; overflow: hidden; }
@@ -485,7 +483,6 @@ a.room:hover .rn { color: #fff; }
 ::selection { background: var(--red); color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .hero-sym .pn, .hero .thesis, .hero .lead, .hero .note, .hero .actions, .hero .cartouche { animation: none; }
-  .js [data-reveal] .index li, .js [data-reveal] .plan > *, .js [data-reveal] .circuit li, .js [data-reveal] .offer-row, .js [data-reveal] ul.outcomes li { opacity: 1; transform: none; }
 }
 
 
@@ -1276,9 +1273,6 @@ body[data-page="veone"] .photo-band .photo { aspect-ratio: 3 / 1 !important; }
 @media (max-width: 760px) { .two-mk { grid-template-columns: 1fr; } .two-mk > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } }
 
 /* apparition en cascade des blocs de texte : même mouvement que les listes de l'accueil, sur les pages d'offre, Partners et Direct */
-.js [data-reveal] .au-item, .js [data-reveal] .au-ul li, .js [data-reveal] .au-ideal > div, .js [data-reveal] .au-facts > div, .js [data-reveal] ul.dash li, .js [data-reveal] .pt-offer, .js [data-reveal] .pt-model, .js [data-reveal] .pt-path, .js [data-reveal] .pt-eco > div, .js [data-reveal] .pt-list li, .js [data-reveal] .pt-wdw li, .js [data-reveal] .pb-row, .js [data-reveal] .pb-steps li, .js [data-reveal] .two-mk > div, .js [data-reveal] .pt-table tbody tr { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; transition-delay: calc(var(--i, 0) * 70ms); }
-.js [data-reveal].in .au-item, .js [data-reveal].in .au-ul li, .js [data-reveal].in .au-ideal > div, .js [data-reveal].in .au-facts > div, .js [data-reveal].in ul.dash li, .js [data-reveal].in .pt-offer, .js [data-reveal].in .pt-model, .js [data-reveal].in .pt-path, .js [data-reveal].in .pt-eco > div, .js [data-reveal].in .pt-list li, .js [data-reveal].in .pt-wdw li, .js [data-reveal].in .pb-row, .js [data-reveal].in .pb-steps li, .js [data-reveal].in .two-mk > div, .js [data-reveal].in .pt-table tbody tr { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .js [data-reveal] .au-item, .js [data-reveal] .au-ul li, .js [data-reveal] .au-ideal > div, .js [data-reveal] .au-facts > div, .js [data-reveal] ul.dash li, .js [data-reveal] .pt-offer, .js [data-reveal] .pt-model, .js [data-reveal] .pt-path, .js [data-reveal] .pt-eco > div, .js [data-reveal] .pt-list li, .js [data-reveal] .pt-wdw li, .js [data-reveal] .pb-row, .js [data-reveal] .pb-steps li, .js [data-reveal] .two-mk > div, .js [data-reveal] .pt-table tbody tr { opacity: 1; transform: none; transition: none; } }
 
 /* visionneuse de document (PDF présenté en pages) : le site reste visible, assombri, derrière */
 .pdfv { border: 0; padding: 0; width: min(1120px, 94vw); max-height: 92vh; margin: auto; background: var(--paper); color: var(--ink); border-radius: 10px; box-shadow: 0 40px 120px rgba(11, 22, 80, .45); overflow: hidden; }
@@ -1351,9 +1345,6 @@ html.pdfv-open { overflow: hidden; }
 .vp-links li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px 24px; padding: 13px 0; border-bottom: 1px solid var(--line); }
 .vp-links span { color: var(--mute); font-size: 15px; }
 @media (max-width: 640px) { .vp-links li { grid-template-columns: 1fr; } }
-.js [data-reveal] .vp-stage, .js [data-reveal] .vp-ex, .js [data-reveal] .vp-case { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
-.js [data-reveal].in .vp-stage, .js [data-reveal].in .vp-ex, .js [data-reveal].in .vp-case { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .js [data-reveal] .vp-stage, .js [data-reveal] .vp-ex, .js [data-reveal] .vp-case { opacity: 1; transform: none; transition: none; } }
 
 .vp-art li b { font-weight: 600; }
 
