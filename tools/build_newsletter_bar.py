@@ -33,7 +33,7 @@ for fp in sorted(glob.glob(os.path.join(SITE, "**", "*.html"), recursive=True)):
     if CHECK:
         if 'class="nl-form"' not in t and "</main>" in t and "<footer" in t and 'class="nlb"' not in t: missing.append(rel)
         continue
-    t = re.sub(r"<!--nlbar-->.*?<!--/nlbar-->\n", "", t, flags=re.S)
+    t = re.sub(r"\n?<!--nlbar-->.*?<!--/nlbar-->\n", "", t, flags=re.S)
     if 'class="nl-form"' in t or "</main>" not in t or "<footer" not in t: 
         if t != o: open(fp, "w", encoding="utf8").write(t)
         continue
