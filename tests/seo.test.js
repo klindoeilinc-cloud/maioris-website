@@ -33,7 +33,7 @@ test("accueils : titre de marque et données structurées Organization et WebSit
     const org = ld.find((x) => x["@type"] === "Organization"), web = ld.find((x) => x["@type"] === "WebSite");
     assert.ok(org && web);
     assert.equal(org.url, "https://maioris.net"); assert.equal(org.legalName, "MAIORIS Group"); assert.equal(org.email, "hello@maioris.net");
-    assert.ok(!("sameAs" in org), "aucun profil social inventé");
+    assert.deepEqual(org.sameAs, ["https://www.linkedin.com/company/maiorisglobal"], "seul profil officiel confirmé par le propriétaire (page LinkedIn) : aucun autre profil inventé");
     assert.equal(web["@id"], "https://maioris.net/#website");
   }
 });
