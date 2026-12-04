@@ -1,7 +1,7 @@
 # Plan de différenciation : référence MCPS et premier document à télécharger
 
 Statut : proposition, rien n'est publié. Chaque point marqué « à valider » attend la décision du propriétaire.
-Règles tenues : aucun chiffre, client, résultat ni témoignage inventé ; aucun détail d'implémentation de MCPS au-delà de ce que la page Système d'intelligence expose déjà ; pas de symbole ™ ; noms d'offres et prix inchangés.
+Règles tenues : aucun chiffre, client, résultat ni témoignage inventé ; aucun détail d'implémentation de MCPS au-delà de ce que la page Système d'intelligence expose déjà ; aucun symbole de marque déposée ; noms d'offres et prix inchangés.
 
 ## 1. Page de référence MCPS
 
