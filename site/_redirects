@@ -30,3 +30,18 @@
 /en/strategic-cases  /en/insights  301
 /en/strategic-cases/*  /en/insights  301
 /en/strategic-cases.html  /en/insights  301
+
+# Anciennes adresses sans extension et variantes .html encore explorées par Google (relevé Search Console du 4 décembre 2026)
+/about  /en/about  301
+/transformation  /en/advisory/  301
+/case-studies  /en/work/  301
+/insights  /en/insights  301
+/contact  /en/contact  301
+/privacy  /en/privacy  301
+/cookies  /en/privacy  301
+/cookies.html  /en/privacy  301
+/mcps-landing-page  /en/intelligence-system  301
+/ai-intelligence  /en/intelligence-system  301
+/ai-intelligence.html  /en/intelligence-system  301
+/creative-transformation  /en/advisory/  301
+/creative-transformation.html  /en/advisory/  301
