@@ -22,12 +22,18 @@ def bar(lang, depth):
             '<label class="nl-consent nlb-consent"><input name="consent" required="" type="checkbox"/><span>%s <a href="%s%s">%s</a>.</span></label>'
             '<p class="nl-status" role="status" aria-live="polite"></p></form></div></section><!--/nlbar-->\n') % (
             E(c["chip"]), E(c["chipx"]), E(c["lbl"]), E(c["t"]), lang, E(c["sending"]), E(c["ok"]), E(c["err"]), E(c["need"]), E(c["rate"]), E(c["email"]), E(c["ph"]), E(c["btn"]), E(c["consent"]), pref, c["privf"], E(c["priv"]))
+import sys
+CHECK = "--check" in sys.argv
+missing = []
 n = 0
 for fp in sorted(glob.glob(os.path.join(SITE, "**", "*.html"), recursive=True)):
     rel = os.path.relpath(fp, SITE).replace(os.sep, "/")
     if not (rel.startswith("fr/") or rel.startswith("en/")) or "/admin/" in rel or any(x in rel for x in SKIP): continue
     t = o = open(fp, encoding="utf8").read()
-    t = re.sub(r"<!--nlbar-->.*?<!--/nlbar-->\n", "", t, flags=re.S)
+    if CHECK:
+        if 'class="nl-form"' not in t and "</main>" in t and "<footer" in t and 'class="nlb"' not in t: missing.append(rel)
+        continue
+    t = re.sub(r"\n?<!--nlbar-->.*?<!--/nlbar-->\n", "", t, flags=re.S)
     if 'class="nl-form"' in t or "</main>" not in t or "<footer" not in t: 
         if t != o: open(fp, "w", encoding="utf8").write(t)
         continue
@@ -36,4 +42,7 @@ for fp in sorted(glob.glob(os.path.join(SITE, "**", "*.html"), recursive=True)):
     if "/assets/newsletter.js" not in t:
         t = re.sub(r'(<script defer="" src="/assets/site\.[0-9a-f]{8}\.js"></script>)', lambda m: m.group(1) + '<script defer="" src="/assets/newsletter.js"></script>', t, count=1)
     if t != o: open(fp, "w", encoding="utf8").write(t); n += 1
+if CHECK:
+    if missing: print("pages sans barre de lettre :", ", ".join(missing)); sys.exit(1)
+    print("barre de lettre présente sur toutes les pages concernées"); sys.exit(0)
 print("barre de lettre : %d pages" % n)

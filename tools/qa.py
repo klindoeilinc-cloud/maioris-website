@@ -133,6 +133,10 @@ import subprocess as _sp
 if _sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "email_off.py"), "--check"], capture_output=True).returncode:
     err("pages sans <!--email_off--> : lancer python3 tools/email_off.py")
 
+# la barre de la lettre est ajoutée après coup : toute régénération de page qui la perd doit faire échouer le contrôle
+_r = _sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_newsletter_bar.py"), "--check"], capture_output=True, text=True)
+if _r.returncode: err(_r.stdout.strip() + " : lancer python3 tools/build_newsletter_bar.py puis tools/build_assets.py")
+
 # fichiers référencés par les css
 css = open(os.path.join(SITE, "assets", "site.css"), encoding="utf8").read()
 for u in re.findall(r"url\((/assets/[^)]+)\)", css):
