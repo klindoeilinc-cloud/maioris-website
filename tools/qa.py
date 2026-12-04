@@ -128,6 +128,11 @@ for line in open(os.path.join(SITE, "_redirects"), encoding="utf8"):
     if dest and not any(os.path.isfile(os.path.join(SITE, dest + s)) for s in ("", ".html", "/index.html")):
         err(f"_redirects: destination introuvable {parts[1]}")
 
+# Cloudflare ne doit pas transformer les e-mails en /cdn-cgi/l/email-protection (voir tools/email_off.py)
+import subprocess as _sp
+if _sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "email_off.py"), "--check"], capture_output=True).returncode:
+    err("pages sans <!--email_off--> : lancer python3 tools/email_off.py")
+
 # fichiers référencés par les css
 css = open(os.path.join(SITE, "assets", "site.css"), encoding="utf8").read()
 for u in re.findall(r"url\((/assets/[^)]+)\)", css):
