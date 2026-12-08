@@ -1393,7 +1393,7 @@ body[data-page="home"] .hero::before { content: ""; position: absolute; inset: 0
 body[data-page="home"] .hero::after { content: ""; display: block; position: absolute; inset: 0; z-index: -1; pointer-events: none; width: auto; aspect-ratio: auto; right: 0; bottom: 0;
   background: linear-gradient(0deg, rgba(6, 16, 120, .86) 0%, rgba(6, 16, 120, .74) 44%, rgba(6, 16, 120, 0) 78%),
               linear-gradient(90deg, rgba(6, 16, 120, .55) 0%, rgba(6, 16, 120, .25) 45%, rgba(6, 16, 120, 0) 70%); }
-body[data-page="home"] .hero .thesis { color: #fff; text-shadow: 0 2px 28px rgba(6, 16, 120, .55); }
+body[data-page="home"] .hero .thesis { color: #fff; }
 body[data-page="home"] .hero .thesis em { color: #DDE2FF; }
 body[data-page="home"] .hero .lead { color: #fff; text-shadow: 0 1px 14px rgba(6, 16, 120, .5); }
 body[data-page="home"] .hero .note { border-top-color: #fff; color: #fff; }
@@ -1406,5 +1406,5 @@ body[data-page="home"] .hero .btn:hover { background: var(--ink); color: #fff; }
 @media (max-width: 880px) {
   body[data-page="home"] .hero { min-height: 0; padding-top: 74vw; }
   body[data-page="home"] .hero::before { background-position: center center; }
-  body[data-page="home"] .hero::after { background: linear-gradient(0deg, rgba(6, 16, 120, .88) 0%, rgba(6, 16, 120, .76) 52%, rgba(6, 16, 120, 0) 84%); }
+  body[data-page="home"] .hero::after { background: linear-gradient(0deg, rgba(6, 16, 120, .9) 0%, rgba(6, 16, 120, .86) 56%, rgba(6, 16, 120, 0) 90%); }
 }
