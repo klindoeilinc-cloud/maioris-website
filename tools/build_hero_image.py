@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Prépare l'image du héro de l'accueil à partir de l'original fourni par le propriétaire (tools/source/hero-architecture-original.webp).
-L'étalonnage ramène le bleu du ciel au bleu de la marque (#243AFF), garde la profondeur des ombres et la blancheur des volumes.
+L'image est utilisée telle que fournie (aucun fond bleu ajouté, aucun étalonnage ; grade() reste disponible si besoin).
 Sortie : site/assets/img/hero-architecture-<empreinte>.webp (bureau et mobile).
 Commande : python3 tools/build_hero_image.py ; reporter les noms affichés dans site/assets/site.css (bloc « héro image »)."""
 import hashlib, io, os
@@ -23,6 +23,6 @@ def save(im, prefix, q):
     open(os.path.join(OUT, name), "wb").write(data); return name, len(data)
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    g = grade(Image.open(SRC)); W, H = g.size
+    g = Image.open(SRC).convert('RGB'); W, H = g.size  # image d'origine, sans étalonnage
     d = g.resize((1920, round(1920 * H / W)), Image.LANCZOS)
     print(*save(d, "hero-architecture", 80))
