@@ -1379,19 +1379,31 @@ html.pdfv-open { overflow: hidden; }
 /* pied de page : le symbole reste au-dessus du filet, sans le toucher */
 @media (max-width: 880px) { .ft::before { width: 120px; bottom: 130px; } }
 
-/* ===== héro de l'accueil : l'image d'architecture seule, sans fond bleu =====
-   Le texte est en haut, sur fond clair ; l'image est dessous, entière, telle que fournie, pleine largeur. */
+/* ===== héro de l'accueil : l'image d'architecture en fond, le texte posé dessus =====
+   Image entière telle que fournie, sans fond bleu ajouté. Un voile bleu nuit, dégradé de gauche à droite et de bas en haut,
+   garantit la lisibilité du texte tout en laissant la droite de l'image et les volumes en pleine lumière. */
 body[data-page="home"] .hero .hero-sym { display: none; }
-body[data-page="home"] .hero { --hero-img-h: min(56.28vw, 1070px); background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); padding-bottom: calc(var(--hero-img-h) + clamp(40px, 5vw, 72px)); }
-body[data-page="home"] .hero::before { content: ""; position: absolute; z-index: 0; bottom: 0; left: 50%; width: min(100%, 1900px); transform: translateX(-50%); height: var(--hero-img-h); pointer-events: none;
-  background: #0A22E6 url("/assets/img/hero-architecture-ad4153f1.webp") center / 100% 100% no-repeat; }
-body[data-page="home"] .hero .thesis { color: var(--red); }
-body[data-page="home"] .hero .thesis em { color: var(--mute); }
-body[data-page="home"] .hero .lead { color: var(--ink); }
-body[data-page="home"] .hero .note { border-top-color: var(--ink); color: var(--mute); }
-body[data-page="home"] .hero .lbl { color: var(--mute); }
-body[data-page="home"] .hero .lbl::before { background: var(--ink); }
-body[data-page="home"] .hero .link { color: var(--ink); text-decoration-color: var(--ink); }
-body[data-page="home"] .hero .btn { background: var(--red); color: #fff; }
-body[data-page="home"] .hero .btn::after { background: #fff; }
+body[data-page="home"] .hero { background: #0A22E6; color: #fff; border-bottom: 0; padding-bottom: clamp(64px, 8vw, 120px); min-height: min(56.28vw, 1070px); }
+body[data-page="home"] .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: #0A22E6 url("/assets/img/hero-architecture-ad4153f1.webp") center / cover no-repeat; }
+body[data-page="home"] .hero::after { content: ""; display: block; position: absolute; inset: 0; z-index: -1; pointer-events: none; width: auto; aspect-ratio: auto; right: 0; bottom: 0;
+  background: linear-gradient(90deg, rgba(6, 16, 120, .84) 0%, rgba(6, 16, 120, .78) 52%, rgba(6, 16, 120, .50) 74%, rgba(6, 16, 120, .08) 100%),
+              linear-gradient(0deg, rgba(6, 16, 120, .45) 0%, rgba(6, 16, 120, 0) 34%); }
+body[data-page="home"] .hero .thesis { color: #fff; }
+body[data-page="home"] .hero .thesis em { color: #CBD2FF; }
+body[data-page="home"] .hero .lead { color: #fff; }
+body[data-page="home"] .hero .note { border-top-color: #fff; color: #fff; }
+body[data-page="home"] .hero .lbl { color: #fff; }
+body[data-page="home"] .hero .lbl::before { background: #fff; }
+body[data-page="home"] .hero .link { color: #fff; text-decoration-color: #fff; }
+body[data-page="home"] .hero .btn { background: #fff; color: var(--red); }
+body[data-page="home"] .hero .btn::after { background: var(--red); }
 body[data-page="home"] .hero .btn:hover { background: var(--ink); color: #fff; }
+@media (min-width: 881px) and (max-width: 1240px) {
+  body[data-page="home"] .hero::after { background: linear-gradient(90deg, rgba(6, 16, 120, .88) 0%, rgba(6, 16, 120, .84) 55%, rgba(6, 16, 120, .62) 80%, rgba(6, 16, 120, .15) 100%), linear-gradient(0deg, rgba(6, 16, 120, .45) 0%, rgba(6, 16, 120, 0) 34%); }
+}
+@media (max-width: 880px) {
+  body[data-page="home"] .hero { min-height: 0; }
+  body[data-page="home"] .hero::before { background-position: 62% center; }
+  body[data-page="home"] .hero::after { background: linear-gradient(0deg, rgba(6, 16, 120, .82) 0%, rgba(6, 16, 120, .66) 60%, rgba(6, 16, 120, .45) 100%); }
+}
