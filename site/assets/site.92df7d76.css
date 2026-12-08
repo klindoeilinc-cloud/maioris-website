@@ -1378,3 +1378,33 @@ html.pdfv-open { overflow: hidden; }
 
 /* pied de page : le symbole reste au-dessus du filet, sans le toucher */
 @media (max-width: 880px) { .ft::before { width: 120px; bottom: 130px; } }
+
+/* ===== héro de l'accueil : l'image d'architecture en fond, le texte discret en bas à gauche =====
+   Image entière telle que fournie, sans fond bleu ajouté. Le texte est ancré en bas à gauche, plus petit, sur un voile bleu nuit
+   localisé (bas et gauche) : le haut et la droite de l'image restent en pleine lumière. */
+body[data-page="home"] .hero .hero-sym { display: none; }
+body[data-page="home"] .hero { display: flex; align-items: flex-end; background: #0A22E6; color: #fff; border-bottom: 0; padding-bottom: clamp(48px, 5.5vw, 88px); min-height: min(56.28vw, 1070px); }
+body[data-page="home"] .hero > .wrap { width: 100%; }
+body[data-page="home"] .hero .thesis { font-size: clamp(40px, 5.4vw, 80px); line-height: .98; letter-spacing: -.045em; }
+body[data-page="home"] .hero .lead { margin-top: 28px; font-size: clamp(16px, 1.25vw, 18px); }
+body[data-page="home"] .hero .note { margin-top: 32px; font-size: 14px; }
+body[data-page="home"] .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: #0A22E6 url("/assets/img/hero-architecture-ad4153f1.webp") center / cover no-repeat; }
+body[data-page="home"] .hero::after { content: ""; display: block; position: absolute; inset: 0; z-index: -1; pointer-events: none; width: auto; aspect-ratio: auto; right: 0; bottom: 0;
+  background: linear-gradient(0deg, rgba(6, 16, 120, .86) 0%, rgba(6, 16, 120, .74) 44%, rgba(6, 16, 120, 0) 78%),
+              linear-gradient(90deg, rgba(6, 16, 120, .55) 0%, rgba(6, 16, 120, .25) 45%, rgba(6, 16, 120, 0) 70%); }
+body[data-page="home"] .hero .thesis { color: #fff; text-shadow: 0 2px 28px rgba(6, 16, 120, .55); }
+body[data-page="home"] .hero .thesis em { color: #DDE2FF; }
+body[data-page="home"] .hero .lead { color: #fff; text-shadow: 0 1px 14px rgba(6, 16, 120, .5); }
+body[data-page="home"] .hero .note { border-top-color: #fff; color: #fff; }
+body[data-page="home"] .hero .lbl { color: #fff; }
+body[data-page="home"] .hero .lbl::before { background: #fff; }
+body[data-page="home"] .hero .link { color: #fff; text-decoration-color: #fff; }
+body[data-page="home"] .hero .btn { background: #fff; color: var(--red); }
+body[data-page="home"] .hero .btn::after { background: var(--red); }
+body[data-page="home"] .hero .btn:hover { background: var(--ink); color: #fff; }
+@media (max-width: 880px) {
+  body[data-page="home"] .hero { min-height: 0; padding-top: 74vw; }
+  body[data-page="home"] .hero::before { background-position: center center; }
+  body[data-page="home"] .hero::after { background: linear-gradient(0deg, rgba(6, 16, 120, .88) 0%, rgba(6, 16, 120, .76) 52%, rgba(6, 16, 120, 0) 84%); }
+}
