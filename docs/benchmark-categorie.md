@@ -33,7 +33,7 @@ Règle tenue : seuls des faits observés sont rapportés. Ce qui n'a pas pu êtr
 |---|---|---|---|
 | Navigation | 3 à 7 entrées | 8 entrées et un bouton | Plus chargée que Wolff Olins et Landor. À regrouper (voir pistes). |
 | Preuve | Clients nommés, chiffres | Aucun client nommé : volontaire, rien d'inventé | Écart réel, à combler uniquement avec accord écrit des clients. |
-| Méthode | Peu visible sur les accueils lus | MCPS nommé, page dédiée, document à télécharger | Point de différence. Aucun des cinq sites lus ne montre un cadre nommé et téléchargeable. |
+| Méthode | Peu visible sur les accueils lus | MCPS nommé, page dédiée, document à télécharger | Point de différence. Aucun des accueils lus ne met en avant un cadre nommé et téléchargeable (les autres pages de ces sites n'ont pas été explorées). |
 | Prix | Superside l'affiche dans la navigation | Niveaux d'accompagnement présentés, prix Partners en attente de décision | À trancher (décisions D5 à D8). |
 | Langues | Une langue (Wolff Olins, Landor), dix et plus (Accenture) | Français et anglais | Cohérent pour un cabinet d'Abidjan. |
 | Identité | Landor : cobalt plein et nom en très grand | Bleu de marque #243AFF, héro avec architecture | Même famille visuelle, sans copie. |
@@ -43,7 +43,7 @@ Règle tenue : seuls des faits observés sont rapportés. Ce qui n'a pas pu êtr
 
 1. **Alléger la navigation** à 5 ou 6 entrées (par exemple regrouper Enjeux, Accompagnement et Partners, et ranger Secteurs et Références sous un même titre). À valider avant toute modification.
 2. **Un titre par affirmation opposée**, à la manière de Superside, dans la page Système d'intelligence : une phrase courte qui pose la thèse de MCPS en deux temps. À rédiger avec vous.
-3. **Montrer le cadre MCPS plus tôt** : un lien visible depuis l'accueil vers le document à télécharger. Seul différenciateur confirmé par cette lecture.
+3. **Montrer le cadre MCPS plus tôt** : un lien visible depuis l'accueil vers le document à télécharger. Seul différenciateur observé dans cette lecture, qui reste partielle.
 4. **Preuve** : prévoir l'emplacement (rangée de références, étude de cas) et ne le remplir qu'avec un accord écrit du client.
 5. **Application privée (maioris.app)** : reprendre la structure d'espaces et de vues par onglets vue chez Linear (barre latérale, vues Aperçu, Activité, Tâches) et la file de tri de la réception. Ce sont des principes d'organisation, pas du code ni du dessin.
 
