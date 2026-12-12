@@ -1448,3 +1448,18 @@ body[data-page="home"] .hero:has(> .hero-video)::after, body[data-page="home"] .
 
 /* une seule famille de police : les boutons héritent de Geist (le texte réservé aux lecteurs d'écran du bouton Menu utilisait Arial) */
 button { font-family: inherit; }
+
+/* cibles tactiles : le lien de réservation de secours atteignait moins de 24 px de haut (WCAG 2.2, 2.5.8) */
+.bk-alt a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 4px; }
+
+/* appareils tactiles : cibles d'au moins 44 px de haut (recommandation Apple et Google ; WCAG 2.2 exige 24 px) */
+@media (pointer: coarse) {
+  .ft li { padding: 0; }
+  .ft ul a { display: inline-block; padding: 12px 0; }
+  .link, .link-inv { display: inline-flex; align-items: center; min-height: 44px; }
+  .hd .logo { min-height: 44px; }
+}
+
+/* les deux boutons flottants (lettre, WhatsApp) ne doivent jamais masquer la mention légale en bas de page */
+.ft-legal { padding-bottom: 76px; }
+@media (min-width: 900px) { .ft-legal { padding-bottom: 0; } }
