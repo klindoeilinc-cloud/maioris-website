@@ -23,7 +23,7 @@ Les tarifs Partners sont une proposition commerciale en attente de validation fi
 | N° | Sujet | Information manquante |
 |---|---|---|
 | D5 | Creative Direction et Campaign Architect | Périmètres, durées et prix confirmés ? Aucune page dédiée n'est créée sans vos périmètres. Les indications « à partir de » (1 200 000 et 2 500 000 FCFA) sont celles déjà publiées. |
-| D6 | Prix de Creative Leadership as a Service | La page de l'offre dit « sur demande », le tableau des niveaux dit « à partir de 2 500 000 FCFA par mois ». Un seul prix de référence à confirmer. |
+| D6 | Prix de Creative Leadership as a Service | **Tranché le 12 décembre 2026 : « sur demande », partout** (page des niveaux, accueil, comparatif Partners). |
 | D7 | Pages de références | Validation que les deux pages de références sont réelles et autorisées. |
 | D8 | Clauses de protection de l'agence partenaire | Termes contractuels exacts (non-contournement, propriété intellectuelle, confidentialité) avant publication. |
 | D9 | Prix publiés côté Direct | Faut-il publier un prix pour les offres « sur devis stratégique » ? Aucun prix n'a été inventé. |
