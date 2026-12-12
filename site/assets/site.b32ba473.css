@@ -1408,3 +1408,4 @@ body[data-page="home"] .hero .btn:hover { background: var(--ink); color: #fff; }
   body[data-page="home"] .hero::before { background-position: center center; }
   body[data-page="home"] .hero::after { background: linear-gradient(0deg, rgba(6, 16, 120, .88) 0%, rgba(6, 16, 120, .76) 52%, rgba(6, 16, 120, 0) 84%); }
 }
+.link-row { display: flex; flex-wrap: wrap; gap: 10px 28px; }
