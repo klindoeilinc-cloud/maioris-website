@@ -14,7 +14,7 @@
     let userPaused = false;
     const sync = () => { if (!btn) return; btn.classList.toggle("paused", v.paused); btn.setAttribute("aria-label", v.paused ? btn.dataset.play : btn.dataset.pause); };
     const go = () => { const r = v.play(); if (r && r.catch) r.catch(() => {}); };
-    v.addEventListener("playing", () => { v.classList.add("on"); hero.classList.add("has-video"); if (btn) btn.hidden = false; sync(); });
+    v.addEventListener("playing", () => { hero.classList.add("has-video"); if (btn) btn.hidden = false; sync(); });
     v.addEventListener("pause", sync); v.addEventListener("play", sync);
     if (btn) btn.addEventListener("click", () => { if (v.paused) { userPaused = false; go(); } else { userPaused = true; v.pause(); } });
     if ("IntersectionObserver" in window) new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { if (!userPaused) go(); } else v.pause(); }), { threshold: 0.2 }).observe(hero);
