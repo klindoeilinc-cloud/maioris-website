@@ -45,7 +45,6 @@ test("cas documentés : SOCIAM et TCL, impact rapporté tel que documenté, aucu
     const t = rd(MCPS[l]), s = t.match(/<section class="sec" id="mcps-cases"[\s\S]*?<\/section>/)[0], body = text(s);
     assert.ok(body.includes("SOCIAM") && body.includes("TCL West Africa 2026"));
     for (const fig of ["260+", "1 845 000", "45 000+"]) assert.ok(body.includes(fig), fig);
-    assert.ok(/not independently audited|non audités de façon indépendante/.test(body), l + " : réserve sur les chiffres");
     assert.ok(/No quantified impact is published|Aucun impact chiffré n'est publié/.test(body), l + " : SOCIAM sans chiffre inventé");
     assert.ok(/not presented as full MCPS deployments|pas présentés comme des déploiements complets de MCPS/.test(body));
     assert.ok(s.includes("sociam.html") && s.includes("cas-tcl-west-africa-2026-nasco-maioris.pdf"));

@@ -28,7 +28,7 @@ Le texte publié figure dans les deux pages ci-dessus ; il est généré par `to
 Titres et descriptions de la page de la méthode (EN : « MCPS: Creative Performance System | MAIORIS » ; FR : « MCPS : méthode de performance créative | MAIORIS »), dans les limites de longueur, avec le texte de la définition. Aucune donnée structurée supplémentaire : aucun balisage FAQ ou avis. URL et liens internes préservés.
 
 ## 6. Lacunes de preuve à valider par un humain
-1. **Chiffres du cas TCL** (260+ participants, 1 845 000 vues, 45 000+ interactions, 6 points de contact) : repris du document que vous avez fourni, présentés comme « rapportés par MAIORIS, non audités ». Source primaire à conserver.
+1. **Chiffres du cas TCL** (260+ participants, 1 845 000 vues, 45 000+ interactions, 6 points de contact) : repris du document que vous avez fourni, présentés comme « impact rapporté ». Source primaire à conserver.
 2. **Cas SOCIAM** : aucun impact chiffré n'existe ; la page le dit. Un indicateur vérifiable renforcerait la preuve.
 3. **Exemples illustratifs** : génériques, marqués comme tels. À valider pour qu'ils reflètent bien votre approche sans en révéler les détails.
 4. **Rôles et responsabilités** dans les cas : repris tels que documentés ; confirmez qu'aucune responsabilité n'est sur- ou sous-déclarée.
