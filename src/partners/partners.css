@@ -1,12 +1,9 @@
 /* MAIORIS PARTNERS : page d'offre pour les agences indépendantes. Préfixe pt-. S'appuie sur les jetons de site.css. */
-@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/poppins-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
-@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/poppins-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
-@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/poppins-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
 
-.pt { --pop: "Poppins", var(--sans); font-family: var(--pop); font-weight: 400; }
+.pt { --pop: var(--sans); font-family: var(--pop); font-weight: 400; }
 .pt { }
 :where(.pt) p, :where(.pt) li, :where(.pt) td, :where(.pt) th, :where(.pt) label, :where(.pt) dd { font-family: var(--pop); font-weight: 400; }
-:where(.pt) h1, :where(.pt) h2 { font-family: var(--pop); font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
+:where(.pt) h1, :where(.pt) h2 { font-family: var(--pop); font-weight: 600; letter-spacing: -.035em; text-wrap: balance; }
 :where(.pt) h3, :where(.pt) h4, :where(.pt) .pt-sub { font-family: var(--pop); font-weight: 600; letter-spacing: -.02em; }
 .pt .lbl, .pt .pt-mono, .pt .pt-k, .pt .pt-num, .pt .pt-pos { font-family: var(--mono); font-weight: 500; }
 
@@ -69,7 +66,7 @@
 .pt-out b { font-weight: 600; }
 .pt-note { margin: 18px 0 0; padding: 14px 16px; background: var(--paper2); border-left: 3px solid var(--red); font-size: 14px; line-height: 1.55; }
 .pt-buy { align-self: start; border-top: 3px solid var(--red); padding-top: 18px; }
-.pt-price { font: 700 clamp(26px, 2.6vw, 36px)/1.05 var(--pop); letter-spacing: -.03em; margin: 0; }
+.pt-price { font: 600 clamp(26px, 2.6vw, 36px)/1.05 var(--pop); letter-spacing: -.03em; margin: 0; }
 .pt-price small { font: 600 14px var(--pop); letter-spacing: 0; color: var(--mute); display: block; margin-top: 8px; }
 .pt-meta { list-style: none; padding: 0; margin: 18px 0 22px; font-size: 14px; color: var(--mute); }
 .pt-meta li { padding: 8px 0; border-top: 1px solid var(--line); }
@@ -84,7 +81,7 @@
 .pt-table thead th { border-top: 2px solid var(--ink); font: 600 12px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
 .pt-table td:last-child, .pt-table th:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
 .pt-table tbody th { font-weight: 600; }
-.pt-table .pt-price-c { font-weight: 700; }
+.pt-table .pt-price-c { font-weight: 600; }
 @media (max-width: 640px) {
   .pt-table thead { position: absolute; left: -9999px; }
   .pt-table, .pt-table tbody, .pt-table tr, .pt-table th, .pt-table td { display: block; width: 100%; }
@@ -108,7 +105,7 @@
 .pt-models { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
 .pt-model { padding: 30px clamp(14px, 2vw, 30px) 34px 0; }
 .pt-model + .pt-model { padding-left: clamp(14px, 2vw, 30px); border-left: 1px solid var(--line); }
-.pt-letter { font: 700 clamp(64px, 8vw, 112px)/.9 var(--pop); letter-spacing: -.05em; color: var(--red); margin: 0 0 18px; }
+.pt-letter { font: 600 clamp(64px, 8vw, 112px)/.9 var(--pop); letter-spacing: -.05em; color: var(--red); margin: 0 0 18px; }
 .pt-model h3 { font-size: 20px; margin: 0 0 12px; }
 .pt-model p { margin: 0 0 12px; color: var(--mute); font-size: 16px; }
 .pt-model p.pt-who { color: var(--ink); font-weight: 600; }
@@ -122,12 +119,12 @@
 .pt-wdw li { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 17px; font-weight: 600; font-family: var(--pop); }
 .pt-wdw .no ul { border-top-color: var(--mute); }
 .pt-wdw .no li { color: var(--mute); text-decoration: line-through; text-decoration-color: rgba(74,82,128,.55); text-decoration-thickness: 1px; font-weight: 400; }
-.pt-quote { margin: clamp(36px, 5vw, 64px) 0 0; padding: clamp(24px, 3vw, 40px) 0 0; border-top: 1px solid var(--line); font: 700 clamp(22px, 2.8vw, 38px)/1.28 var(--pop); letter-spacing: -.03em; max-width: 30ch; }
+.pt-quote { margin: clamp(36px, 5vw, 64px) 0 0; padding: clamp(24px, 3vw, 40px) 0 0; border-top: 1px solid var(--line); font: 600 clamp(22px, 2.8vw, 38px)/1.28 var(--pop); letter-spacing: -.03em; max-width: 30ch; }
 .pt-quote span { color: var(--red); }
 @media (max-width: 700px) { .pt-wdw { grid-template-columns: 1fr; } }
 
 /* Contact */
-.pt-contact .qualify legend { font-family: var(--pop); font-weight: 700; }
+.pt-contact .qualify legend { font-family: var(--pop); font-weight: 600; }
 .pt-contact .pt-alt { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 16px; }
 .pt-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
 @media (max-width: 640px) { .pt-row2 { grid-template-columns: 1fr; } }
@@ -136,7 +133,7 @@
 /* spécificité : les règles de colonne ne doivent pas écraser prix, lettres et repères */
 .pt-path p.pt-price { color: var(--ink); font-size: clamp(24px, 2.2vw, 30px); margin: 12px 0 8px; }
 .pt-path p.pt-num { color: var(--red); font-size: 12px; }
-.pt-model p.pt-letter { color: var(--red); font-size: clamp(64px, 8vw, 112px); line-height: .9; margin: 0 0 18px; font-weight: 700; font-family: var(--pop); letter-spacing: -.05em; }
+.pt-model p.pt-letter { color: var(--red); font-size: clamp(64px, 8vw, 112px); line-height: .9; margin: 0 0 18px; font-weight: 600; font-family: var(--pop); letter-spacing: -.05em; }
 .pt-eco p.pt-pos { color: var(--red); }
 @media (max-width: 860px) { .pt-model p.pt-letter { font-size: 64px; } }
 .pt-contact .form-wrap { display: block; }
@@ -198,7 +195,7 @@
 .pj-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); counter-reset: none; }
 .pj-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: clamp(16px, 3vw, 48px); padding: clamp(26px, 3.4vw, 44px) 0; border-bottom: 1px solid var(--line); }
 .pj-head { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.pj-n { margin: 0; font: 700 clamp(40px, 4.4vw, 64px)/.9 var(--pop); letter-spacing: -.05em; color: var(--red); }
+.pj-n { margin: 0; font: 600 clamp(40px, 4.4vw, 64px)/.9 var(--pop); letter-spacing: -.05em; color: var(--red); }
 .pj-head h3 { font-size: clamp(19px, 1.9vw, 24px); line-height: 1.15; margin: 0; }
 .pj-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px clamp(18px, 3vw, 44px); }
 .pj-cols h4 { font: 600 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin: 0 0 6px; }

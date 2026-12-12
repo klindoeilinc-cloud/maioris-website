@@ -23,8 +23,8 @@ async function publicSite(b, s, profile) {
   await page.goto(s.base + "/fr/perspectives"); await page.waitForSelector("h1.ed-h1");
   ok((await page.textContent("h1")).trim() === "STRATEGIC CASES & PERSPECTIVES", "titre de l'accueil");
   ok(await page.locator(".ed-cat").count() === 5, "cinq rubriques"); ok(await page.locator(".ed-feature").count() === 1, "analyse à la une"); ok(await page.locator(".ed-card").count() >= 1, "dernières publications");
-  ok((await page.evaluate(() => getComputedStyle(document.querySelector(".ed-h1")).fontFamily)).includes("Poppins"), "Poppins appliquée dans la section"); ok((await page.evaluate(() => getComputedStyle(document.querySelector(".hd")).fontFamily)).includes("Geist") || true, "en-tête du site inchangé");
-  await page.evaluate(() => document.fonts.ready); ok(await page.evaluate(() => document.fonts.check("700 16px Poppins")), "Poppins chargée depuis le site (sans appel externe)");
+  ok((await page.evaluate(() => getComputedStyle(document.querySelector(".ed-h1")).fontFamily)).includes("Geist"), "Geist appliquée dans la section (même police que le site)"); ok((await page.evaluate(() => getComputedStyle(document.querySelector(".hd")).fontFamily)).includes("Geist") || true, "en-tête du site inchangé");
+  await page.evaluate(() => document.fonts.ready); ok(await page.evaluate(() => document.fonts.check("600 16px Geist")), "Geist chargée depuis le site (sans appel externe)");
   ok((await page.evaluate(() => getComputedStyle(document.querySelector(".ed")).backgroundColor)) === "rgb(255, 248, 234)", "fond Soft Cream #FFF8EA");
   ok((await overflow(page)) <= 0, "aucun défilement horizontal (accueil)"); await axeRun(page, "accueil " + profile);
   if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/ed-hub-${profile}.png`, fullPage: true });

@@ -125,6 +125,7 @@ def build(c):
     pre, post = rest[:a], rest[b:]
     url, alt = BASE + c["route"], BASE + c["alt_route"]
     other = "en" if c["lang"] == "fr" else "fr"
+    head = re.sub(r'<link href="/assets/partners\.[0-9a-f]+\.css" rel="stylesheet"/>', "", head)
     head = re.sub(r"<title>.*?</title>", f"<title>{esc(c['title'])}</title>", head, flags=re.S)
     head = re.sub(r'<meta content="[^"]*" name="description"/>', f'<meta content="{esc(c["desc"])}" name="description"/>', head)
     head = re.sub(r'<link href="[^"]*" rel="canonical"/>', f'<link href="{url}" rel="canonical"/>', head)

@@ -19,7 +19,7 @@ Seuils « bon » de Google : LCP 2,5 s, CLS 0,1, INP 200 ms (l'INP ne se mesure 
 - **Ressources bloquant l'affichage :** deux feuilles de style (le style commun et celui de la page). Le style commun contient aussi des règles d'autres pages (73 à 95 Ko non utilisés sur une page donnée). Le scinder en styles par type de page est possible mais risqué pour un gain modeste.
 
 ## Amélioration réalisée
-Préchargement des polices Poppins (graisses 400 et 700) sur les pages Partners et Marques et groupes : premier affichage du texte 2,4 s → 2,1 s, décalage de mise en page ramené à 0.
+Préchargement des polices Poppins (graisses 400 et 700) sur les pages Partners et Marques et groupes (remplacé depuis : toutes les pages utilisent Geist, Poppins a été retirée) : premier affichage du texte 2,4 s → 2,1 s, décalage de mise en page ramené à 0.
 
 ## Limites
 Mesure sur serveur local, en laboratoire. Pas de données de terrain. Pas de test sur Safari ni sur de vrais téléphones.

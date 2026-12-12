@@ -27,7 +27,7 @@ def build(lang):
     src = rd("fr/faq.html" if lang == "fr" else "en/faq.html"); T = TXT[lang]
     keep = src[src.index('<link href="../assets/favicon.svg"'):src.index('<script type="application/ld+json">')]
     keep = absolutize(keep, lang)
-    keep = re.sub(r'(<link href="/assets/site\.[0-9a-f]{8}\.css" rel="stylesheet"/>)', lambda m: m.group(1) + '<link href="/assets/editorial.00000000.css" rel="stylesheet"/><link as="font" crossorigin="" href="/assets/fonts/poppins-700-latin.woff2" rel="preload" type="font/woff2"/><link as="font" crossorigin="" href="/assets/fonts/poppins-400-latin.woff2" rel="preload" type="font/woff2"/>', keep, count=1)
+    keep = re.sub(r'(<link href="/assets/site\.[0-9a-f]{8}\.css" rel="stylesheet"/>)', lambda m: m.group(1) + '<link href="/assets/editorial.00000000.css" rel="stylesheet"/>', keep, count=1)
     plaus = re.search(r'<script data-domain="maioris.net"[^>]*></script>', src).group(0)
     body = src[src.index('<body data-lang'):src.index('<main id="main">')]
     body = re.sub(r'data-page="[^"]*"', 'data-page="perspectives"', body, count=1)
