@@ -5,6 +5,19 @@
   const lang = body.dataset.lang || "en";
   const pageId = body.dataset.page || "";
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* vidéo décorative : muette, en pause hors écran, arrêtée si l'utilisateur limite les animations, avec un bouton pause */
+  document.querySelectorAll("video[data-autovideo]").forEach((v) => {
+    const btn = v.parentNode.querySelector(".mvid-btn");
+    let userPaused = false;
+    const sync = () => { if (!btn) return; const p = v.paused; btn.classList.toggle("paused", p); btn.setAttribute("aria-label", p ? btn.dataset.play : btn.dataset.pause); };
+    const stop = () => { v.pause(); sync(); };
+    const go = () => { const r = v.play(); if (r && r.catch) r.catch(sync); sync(); };
+    if (reduce) { v.removeAttribute("autoplay"); stop(); }
+    if (btn) btn.addEventListener("click", () => { if (v.paused) { userPaused = false; go(); } else { userPaused = true; stop(); } });
+    if ("IntersectionObserver" in window && !reduce) new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { if (!userPaused) go(); } else { v.pause(); sync(); } }), { threshold: 0.25 }).observe(v);
+    v.addEventListener("play", sync); v.addEventListener("pause", sync); sync();
+  });
+
 
   /* ---- mesure : Plausible ou Umami si présents, sinon rien ---- */
   const track = (name, props) => {
