@@ -1414,3 +1414,6 @@ body[data-page="home"] .hero .btn:hover { background: var(--ink); color: #fff; }
 /* accueil : bloc des trois niveaux */
 .plan + .muted { margin-top: 20px; }
 .plan + .muted + .link-row { margin-top: 16px; }
+
+/* À propos : le titre « Fondateur » en évidence sous le nom */
+.founder .tag { font: 600 clamp(20px, 2.2vw, 30px)/1.2 var(--sans); letter-spacing: -.02em; color: var(--red); margin: 6px 0 22px; }
