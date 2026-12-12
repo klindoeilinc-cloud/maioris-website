@@ -5,10 +5,10 @@
   const lang = body.dataset.lang || "en";
   const pageId = body.dataset.page || "";
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* vidéo de fond du héro : ordinateur seulement, jamais si les animations sont limitées ou si les données sont comptées ; l'image reste le repli */
+  /* vidéo de fond du héro : ordinateur et mobile, jamais si les animations sont limitées ou si les données sont comptées ; l'image reste le repli */
   document.querySelectorAll("video[data-herovideo]").forEach((v) => {
     const hero = v.closest(".hero"), btn = hero && hero.querySelector(".hero-vbtn"), conn = navigator.connection || {};
-    const ok = !reduce && window.innerWidth >= 900 && !conn.saveData && !/(^|-)2g$/.test(conn.effectiveType || "");
+    const ok = !reduce && !conn.saveData && !/(^|-)2g$/.test(conn.effectiveType || "");
     if (!ok) { v.remove(); if (btn) btn.remove(); return; }
     const src = v.querySelector("source"); src.src = src.dataset.src; v.load();
     let userPaused = false;
