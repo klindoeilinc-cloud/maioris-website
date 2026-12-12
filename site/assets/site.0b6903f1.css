@@ -1424,3 +1424,12 @@ body[data-page="home"] .hero .btn:hover { background: var(--ink); color: #fff; }
 .mvid-btn:hover, .mvid-btn:focus-visible { background: #243AFF; }
 .mvid-btn span { width: 12px; height: 14px; border-left: 4px solid currentColor; border-right: 4px solid currentColor; box-sizing: border-box; }
 .mvid-btn.paused span { width: 0; height: 0; border: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 13px solid currentColor; margin-left: 3px; }
+
+/* accueil : vidéo d'architecture en fond du héro (ordinateur seulement, l'image reste dessous et sert de repli) */
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: 0; transition: opacity 1.4s ease; pointer-events: none; }
+.hero-video.on { opacity: 1; }
+.hero-vbtn { top: 18px; right: clamp(16px, 3vw, 40px); bottom: auto; z-index: 3; }
+.hero-vbtn[hidden] { display: none; }
+body[data-page="home"] .hero.has-video::after { background: linear-gradient(0deg, rgba(6, 16, 120, .9) 0%, rgba(6, 16, 120, .8) 46%, rgba(6, 16, 120, .12) 80%),
+  linear-gradient(90deg, rgba(6, 16, 120, .66) 0%, rgba(6, 16, 120, .32) 48%, rgba(6, 16, 120, 0) 74%); }
+@media (max-width: 899px) { .hero-video, .hero-vbtn { display: none; } }
