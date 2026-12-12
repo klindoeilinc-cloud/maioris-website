@@ -1431,5 +1431,9 @@ body[data-page="home"] .hero .btn:hover { background: var(--ink); color: #fff; }
 .hero-vbtn[hidden] { display: none; }
 body[data-page="home"] .hero:has(> .hero-video)::after, body[data-page="home"] .hero.has-video::after { background: linear-gradient(0deg, rgba(6, 16, 120, .9) 0%, rgba(6, 16, 120, .8) 46%, rgba(6, 16, 120, .12) 80%),
   linear-gradient(90deg, rgba(6, 16, 120, .66) 0%, rgba(6, 16, 120, .32) 48%, rgba(6, 16, 120, 0) 74%); }
-@media (max-width: 899px) { .hero-video, .hero-vbtn { display: none; } }
+@media (max-width: 880px) {
+  body[data-page="home"] .hero:has(> .hero-video)::after, body[data-page="home"] .hero.has-video::after { background: linear-gradient(0deg, rgba(6, 16, 120, .9) 0%, rgba(6, 16, 120, .8) 52%, rgba(6, 16, 120, .08) 86%); }
+  .hero-vbtn { top: 14px; right: 16px; }
+  .hero-video { bottom: auto; height: 118vw; -webkit-mask-image: linear-gradient(180deg, #000 68%, transparent 100%); mask-image: linear-gradient(180deg, #000 68%, transparent 100%); }
+}
 @media (prefers-reduced-motion: reduce) { .hero-video, .hero-vbtn { display: none; } }
