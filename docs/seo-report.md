@@ -121,5 +121,5 @@ Aucun déploiement automatique. Après fusion de la PR, Cloudflare Pages publie 
 | D11 | Nom de la méthode | Le cahier des charges écrit « Marko Creative Performance System » et « Maioris Creative Performance System ». Le site publie « MAIORIS Creative Performance System ». Je garde ce dernier. |
 | D12 | Promesse de marque « Architecting Creative Performance » | Non appliquée telle quelle : à valider avant de l'utiliser comme signature, car le site utilise « Beyond Transformation ». |
 | D13 | Deux pages pour les agences | Conserver les deux (principes et offres) ou rediriger Agences et partenaires vers Partners. |
-| D14 | Palette et typographie | Le cahier des charges impose crème, marine #101A3A, jaune, corail, émeraude et Poppins. Le site utilise le bleu #243AFF, le marine #0B1650 et Geist (Poppins sur Partners). Je n'ai pas changé l'identité visuelle, comme le demandaient vos consignes précédentes. |
+| D14 | Palette et typographie | Le cahier des charges impose crème, marine #101A3A, jaune, corail, émeraude et Poppins. Le site utilise le bleu #243AFF, le marine #0B1650 et Geist sur toutes les pages (Poppins retirée sur demande). Je n'ai pas changé l'identité visuelle, comme le demandaient vos consignes précédentes. |
 | D15 | Google Analytics 4 | Remplacer Plausible demanderait un consentement. À décider avec l'identifiant de mesure. |

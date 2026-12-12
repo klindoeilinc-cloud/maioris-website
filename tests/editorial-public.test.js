@@ -106,10 +106,11 @@ test("anglais : accueil et article rendus en anglais", async () => {
     const a = (await get(s, "/en/perspectives/strategic-cases/maison-oree-a-three-level-framework")).text; assert.match(a, /min read/); assert.match(a, /Fictional editorial example/); assert.match(a, /official fee of 750 000 FCFA/); assert.match(a, /<html lang="en">/);
   } finally { await s.close(); }
 });
-test("palette et police de la section : jetons demandés présents, Poppins auto-hébergée, hors identité du reste du site", () => {
+test("palette et police de la section : jetons demandés présents, même police Geist que le reste du site (aucune Poppins)", () => {
   const css = fs.readFileSync(path.join(__dirname, "../src/editorial/editorial.css"), "utf8");
   for (const c of ["#FFF8EA", "#101A3A", "#243BFF", "#FFD84D", "#FF6B5E", "#19B77A"]) assert.ok(css.toUpperCase().includes(c), c);
-  for (const w of [400, 500, 600, 700]) { assert.ok(css.includes(`poppins-${w}-latin.woff2`)); assert.ok(fs.existsSync(path.join(__dirname, `../site/assets/fonts/poppins-${w}-latin.woff2`))); }
+  assert.ok(!/Poppins/i.test(css), "aucune Poppins dans la section éditoriale"); assert.ok(css.includes("var(--sans)"), "police du site (Geist)");
+  for (const w of [400, 500, 600, 700]) assert.ok(!fs.existsSync(path.join(__dirname, `../site/assets/fonts/poppins-${w}-latin.woff2`)), "fichier Poppins retiré");
   assert.ok(!/Poppins/.test(fs.readFileSync(path.join(__dirname, "../site/assets/site.css"), "utf8")), "le reste du site ne change pas");
   assert.ok(!/border-radius:\s*(?:[1-9]\d|[5-9])px/.test(css), "pas de cartes arrondies"); assert.ok(!/gradient/.test(css), "pas de dégradés");
 });

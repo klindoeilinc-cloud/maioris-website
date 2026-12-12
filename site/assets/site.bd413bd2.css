@@ -1445,3 +1445,6 @@ body[data-page="home"] .hero:has(> .hero-video)::after, body[data-page="home"] .
 .founder .nm .nm-b { display: block; font-weight: 300; color: var(--red); letter-spacing: -.055em; }
 .founder .tag { display: flex; align-items: center; gap: 16px; margin: 26px 0 30px; text-transform: uppercase; letter-spacing: .22em; font-size: clamp(13px, 1.05vw, 16px); font-weight: 600; }
 .founder .tag::before { content: ""; width: clamp(40px, 5vw, 72px); height: 2px; background: var(--red); flex: none; }
+
+/* une seule famille de police : les boutons héritent de Geist (le texte réservé aux lecteurs d'écran du bouton Menu utilisait Arial) */
+button { font-family: inherit; }

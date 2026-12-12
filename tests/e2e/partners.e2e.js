@@ -18,7 +18,7 @@ async function run(b, s, lang, profile) {
   await page.goto(s.base + PAGES[lang]); await page.waitForSelector("h1");
   ok(await page.locator("h1").count() === 1, "un seul H1");
   ok((await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0, "aucun défilement horizontal");
-  ok(await page.evaluate(() => document.fonts.check("700 20px Poppins")), "Poppins Bold chargée");
+  ok((await page.evaluate(() => getComputedStyle(document.querySelector("h1")).fontFamily)).includes("Geist"), "Geist appliquée aux titres (même police que le site)");
   ok(await page.locator(".pt-offer").count() === 4, "quatre offres");
   ok(await page.locator(".pt-path").count() === 3, "trois parcours");
   ok(await page.locator(".pt-model").count() === 3, "trois modèles");
