@@ -12,6 +12,7 @@
  */
 import { json, clean, cleanText } from "../_lib/util.js";
 import { persistSubmission, markEmail } from "../_lib/persist.js";
+import { forwardToApp, fromDiagnostic } from "../_lib/app-forward.js";
 import { pdfAttachment, pdfName } from "../_lib/pdf.js";
 
 const ALLOWED_ORIGINS = ["https://maioris.net", "https://www.maioris.net"];
@@ -26,7 +27,7 @@ const ACK = {
         text: (n, tool) => `Hello ${n},\n\nYour ${tool} has reached us. It is a declarative assessment built from your answers. We read it personally and will reply by email.\n\nIf you would rather not wait, you can book a conversation: ${BOOKING}\n\nMAIORIS Group\nAbidjan, Côte d'Ivoire` },
 };
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   const origin = request.headers.get("Origin");
   if (origin && !ALLOWED_ORIGINS.includes(origin) && !origin.endsWith(".pages.dev")) return json({ ok: false, error: "origin" }, 403);
   const len = parseInt(request.headers.get("Content-Length") || "0", 10);
@@ -99,10 +100,12 @@ export async function onRequestPost({ request, env }) {
   } catch (e) { console.error("persist", e && e.message); saved = { persisted: false, reason: "db_error" }; }
   const idInfo = saved.persisted ? { persisted: true, evaluation_id: saved.evaluationId, profile_id: saved.profileId, ...(saved.resumeToken ? { resume_token: saved.resumeToken } : {}) } : { persisted: false };
   if (saved.duplicate) return json({ ok: true, duplicate: true, ...idInfo });
+  // copie vers le back-office, une seule fois par envoi réussi (jamais bloquante)
+  const toApp = () => forwardToApp({ env, waitUntil }, fromDiagnostic({ toolKey, toolName, version: clean(data.version, 20), confidence: clean(data.confidence, 20), lang, name, email, company, indicators: indicatorsDb, evaluationId: saved.evaluationId }));
 
   const send = (body) => fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify(body) });
   // 2. e-mail à l'équipe, puis accusé au visiteur
-  if (!mailReady) { await markEmail(env, saved.evaluationId, "skipped"); return json({ ok: true, emailed: false, ...idInfo }); }
+  if (!mailReady) { await markEmail(env, saved.evaluationId, "skipped"); if (saved.persisted) toApp(); return json({ ok: true, emailed: false, ...idInfo }); }
   let res;
   // PDF structuré (logo et couleurs MAIORIS) joint au message ; sa génération ne bloque jamais l'envoi
   let attachments;
@@ -120,9 +123,11 @@ export async function onRequestPost({ request, env }) {
   try { res = await send({ from: env.CONTACT_FROM, to: [env.CONTACT_TO], reply_to: email, subject: `${attachments ? "" : "[PDF non généré] "}[MAIORIS] ${toolName} | ${company || name}`, html, text: attachments ? text : "ATTENTION : le PDF n'a pas pu être généré, les informations ci-dessous sont complètes.\n\n" + text, ...(attachments ? { attachments } : {}) }); } catch { res = { ok: false }; }
   if (!res.ok) {
     await markEmail(env, saved.evaluationId, "failed");
+    if (saved.persisted) toApp();
     return saved.persisted ? json({ ok: true, emailed: false, ...idInfo }) : json({ ok: false, error: "send" }, 502);
   }
   await markEmail(env, saved.evaluationId, "sent");
   try { const a = ACK[lang]; await send({ from: env.CONTACT_FROM, to: [email], reply_to: env.CONTACT_TO, subject: a.subject(toolName), text: a.text(name, toolName) }); } catch { /* ignoré */ }
+  toApp();
   return json({ ok: true, ...idInfo });
 }
