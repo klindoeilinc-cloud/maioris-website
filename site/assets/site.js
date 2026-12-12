@@ -5,6 +5,22 @@
   const lang = body.dataset.lang || "en";
   const pageId = body.dataset.page || "";
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* vidéo de fond du héro : ordinateur seulement, jamais si les animations sont limitées ou si les données sont comptées ; l'image reste le repli */
+  document.querySelectorAll("video[data-herovideo]").forEach((v) => {
+    const hero = v.closest(".hero"), btn = hero && hero.querySelector(".hero-vbtn"), conn = navigator.connection || {};
+    const ok = !reduce && window.innerWidth >= 900 && !conn.saveData && !/(^|-)2g$/.test(conn.effectiveType || "");
+    if (!ok) { v.remove(); if (btn) btn.remove(); return; }
+    const src = v.querySelector("source"); src.src = src.dataset.src; v.load();
+    let userPaused = false;
+    const sync = () => { if (!btn) return; btn.classList.toggle("paused", v.paused); btn.setAttribute("aria-label", v.paused ? btn.dataset.play : btn.dataset.pause); };
+    const go = () => { const r = v.play(); if (r && r.catch) r.catch(() => {}); };
+    v.addEventListener("playing", () => { v.classList.add("on"); hero.classList.add("has-video"); if (btn) btn.hidden = false; sync(); });
+    v.addEventListener("pause", sync); v.addEventListener("play", sync);
+    if (btn) btn.addEventListener("click", () => { if (v.paused) { userPaused = false; go(); } else { userPaused = true; v.pause(); } });
+    if ("IntersectionObserver" in window) new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { if (!userPaused) go(); } else v.pause(); }), { threshold: 0.2 }).observe(hero);
+    else go();
+  });
+
   /* vidéo décorative : muette, en pause hors écran, arrêtée si l'utilisateur limite les animations, avec un bouton pause */
   document.querySelectorAll("video[data-autovideo]").forEach((v) => {
     const btn = v.parentNode.querySelector(".mvid-btn");
