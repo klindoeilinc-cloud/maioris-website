@@ -127,6 +127,8 @@
         });
       };
       walk(el);
+      /* cadence adaptée à la longueur : un long titre ne s'étire pas, l'ensemble se révèle en moins d'une demi-seconde d'écart */
+      el.style.setProperty("--wstep", Math.min(55, Math.round(420 / Math.max(n, 1))) + "ms");
       el.classList.add("ws");
     };
     const heads = document.querySelectorAll(".thesis, .h2, .closing-t, .cta-band p, .industries-line");

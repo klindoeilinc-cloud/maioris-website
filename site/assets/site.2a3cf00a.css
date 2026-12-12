@@ -489,7 +489,7 @@ a.room:hover .rn { color: #fff; }
 /* ================= ANIMATIONS DE TEXTE ET DE MOUVEMENT ================= */
 /* titres : mot par mot, chaque mot sort d'une ligne masquée */
 .ws .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .12em 0 .14em; margin: -.12em 0 -.14em; }
-.ws .wi { display: inline-block; transform: translateY(108%); transition: transform 1s cubic-bezier(.16, .84, .24, 1); transition-delay: calc(var(--wi, 0) * 55ms); }
+.ws .wi { display: inline-block; transform: translateY(108%); transition: transform .9s cubic-bezier(.16, .84, .24, 1); transition-delay: calc(var(--wi, 0) * var(--wstep, 55ms)); }
 .ws.on .wi { transform: none; }
 .hero .thesis.ws { animation: none; }
 
@@ -1433,3 +1433,14 @@ body[data-page="home"] .hero:has(> .hero-video)::after, body[data-page="home"] .
   linear-gradient(90deg, rgba(6, 16, 120, .66) 0%, rgba(6, 16, 120, .32) 48%, rgba(6, 16, 120, 0) 74%); }
 @media (max-width: 899px) { .hero-video, .hero-vbtn { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hero-video, .hero-vbtn { display: none; } }
+
+
+/* ===== équilibre typographique des textes longs ===== */
+p, li, dd, figcaption, blockquote { text-wrap: pretty; }
+.lead, .note, .room p, .cartouche, .ind-desc, .lede, .sub, .pt-lead { text-wrap: balance; }
+.thesis, .h1, .h2, .h3, .closing-t, .cta-band p, .fcl-t, .ent-t, .vp-h { text-wrap: balance; }
+/* secteurs : chaque secteur reste d'un bloc, la barre oblique ne tombe jamais en début de ligne */
+.industries-line { text-wrap: balance; }
+.industries-line span { display: none; }
+.industries-line a:not(:last-of-type)::after { content: "\00a0/"; color: var(--red); font-weight: 300; }
+@media (min-width: 760px) { .industries-line a { white-space: nowrap; } }
