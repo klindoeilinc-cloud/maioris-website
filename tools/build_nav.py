@@ -28,6 +28,18 @@ def convert(s):
         ins = f'<li><a href="{moved}">{label}</a></li>'
         items = items[:k + 5] + ins + items[k + 5:] if k > 0 else items + ins
         s = s[:f.start(2)] + items + s[f.end(2):]
+    # lien « Tarifs / Pricing » sous « Niveaux d'accompagnement / Levels of engagement » dans le pied de page
+    for lvl, tail, new in (("accompagnement/niveaux-d-accompagnement.html", "Niveaux d'accompagnement", "tarifs.html"), ("niveaux-d-accompagnement.html", "Niveaux d'accompagnement", "../tarifs.html"),
+                           ("advisory/levels.html", "Levels of engagement", "pricing.html"), ("levels.html", "Levels of engagement", "../pricing.html")):
+        mm = re.search(r'<li><a href="((?:[^"]*/)?' + re.escape(lvl) + r')">' + re.escape(tail) + r'</a></li>', s)
+        if mm and mm.group(1).endswith(lvl) and (mm.group(1) == lvl or mm.group(1)[:-len(lvl)].endswith("/") or mm.group(1)[:-len(lvl)] == ""):
+            pre = mm.group(1)[:-len(lvl)]
+            href = pre + new if not new.startswith("../") else new
+            label = "Tarifs" if new.endswith("tarifs.html") else "Pricing"
+            li = f'<li><a href="{href}">{label}</a></li>'
+            if li not in s:
+                s = s[:mm.end()] + li + s[mm.end():]
+            break
     return s
 
 def main(check):
