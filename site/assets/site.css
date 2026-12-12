@@ -1437,3 +1437,11 @@ body[data-page="home"] .hero:has(> .hero-video)::after, body[data-page="home"] .
   .hero-video { bottom: auto; height: 118vw; -webkit-mask-image: linear-gradient(180deg, #000 68%, transparent 100%); mask-image: linear-gradient(180deg, #000 68%, transparent 100%); }
 }
 @media (prefers-reduced-motion: reduce) { .hero-video, .hero-vbtn { display: none; } }
+
+
+/* ===== À propos : le nom du fondateur en typographie d'affichage ===== */
+.founder .h2.nm { font-size: clamp(46px, 6.4vw, 100px); line-height: .9; letter-spacing: -.06em; margin: 10px 0 0; text-wrap: balance; }
+.founder .nm .nm-a { display: block; font-weight: 700; color: var(--ink); }
+.founder .nm .nm-b { display: block; font-weight: 300; color: var(--red); letter-spacing: -.055em; }
+.founder .tag { display: flex; align-items: center; gap: 16px; margin: 26px 0 30px; text-transform: uppercase; letter-spacing: .22em; font-size: clamp(13px, 1.05vw, 16px); font-weight: 600; }
+.founder .tag::before { content: ""; width: clamp(40px, 5vw, 72px); height: 2px; background: var(--red); flex: none; }
