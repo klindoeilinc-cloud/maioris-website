@@ -15,6 +15,7 @@
  * Aucune réponse ne prétend qu'une inscription a réussi sans que Resend l'ait acceptée.
  */
 import { pdfAttachment, pdfName } from "../_lib/pdf.js";
+import { forwardToApp, fromSubscribe } from "../_lib/app-forward.js";
 
 const ALLOWED_ORIGINS = ["https://maioris.net", "https://www.maioris.net"];
 
@@ -36,7 +37,7 @@ const WELCOME = {
   },
 };
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   const origin = request.headers.get("Origin");
   if (origin && !ALLOWED_ORIGINS.includes(origin) && !origin.endsWith(".pages.dev")) return json({ ok: false, error: "origin" }, 403);
 
@@ -111,5 +112,6 @@ export async function onRequestPost({ request, env }) {
       });
     } catch { /* ignoré */ }
   }
+  forwardToApp({ env, waitUntil }, fromSubscribe({ email, lang })); // copie vers le back-office : jamais bloquante
   return json({ ok: true });
 }

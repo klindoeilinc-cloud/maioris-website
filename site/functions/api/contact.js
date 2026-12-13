@@ -11,6 +11,7 @@
  *   RATE_KV          espace KV lié, pour limiter à 5 envois par heure et par adresse IP
  */
 import { pdfAttachment, pdfName } from "../_lib/pdf.js";
+import { forwardToApp, fromContact } from "../_lib/app-forward.js";
 
 const MAX = { organisation: 200, role: 40, sector: 40, country: 80, context: 4000, support: 40, budget: 40, name: 120, email: 200, phone: 40, lang: 2 };
 const ALLOWED_ORIGINS = ["https://maioris.net", "https://www.maioris.net"];
@@ -35,7 +36,7 @@ const CONFIRM = {
   },
 };
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   const origin = request.headers.get("Origin");
   if (origin && !ALLOWED_ORIGINS.includes(origin) && !origin.endsWith(".pages.dev")) return json({ ok: false, error: "origin" }, 403);
 
@@ -106,5 +107,6 @@ export async function onRequestPost({ request, env }) {
       body: JSON.stringify({ from: env.CONTACT_FROM, to: [f.email], reply_to: env.CONTACT_TO, subject: c.subject, html: c.html(f.name), text: c.text(f.name) }),
     });
   } catch { /* ignoré */ }
+  forwardToApp({ env, waitUntil }, fromContact(f)); // copie vers le back-office : jamais bloquante
   return json({ ok: true });
 }

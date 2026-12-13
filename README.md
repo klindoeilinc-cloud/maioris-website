@@ -15,6 +15,7 @@ Site statique bilingue (français principal, anglais), servi par Cloudflare Page
 - `tools/sync_tools.py` : insère le bloc partagé « Poursuivre votre diagnostic » sur les trois outils et sur Insights (à relancer après `build_coi_pages.py`).
 - `site/functions/_lib/editorial/`, `site/functions/[lang]/perspectives/[[path]].js`, `site/admin/editorial.html` : section éditoriale **STRATEGIC CASES & PERSPECTIVES** (voir plus bas). `tools/build_editorial_shell.py` génère ses gabarits statiques (`site/editorial-shell/`), `tools/build_editorial_demo.js` ses exemples fictifs (`d1/demo/`).
 - `site/functions/_lib/editorial/image.js` (analyse et nettoyage des images), `media.js` (R2 et registre), `site/functions/media/[id].js` (lecture publique), `d1/migrations/0004_media.sql`.
+- `site/functions/_lib/app-forward.js` : copie de chaque demande (contact, Partners, diagnostic, lettre) vers l'application MAIORIS (`POST https://app.maioris.net/api/ingest`), après le traitement existant et sans jamais le bloquer. Elle exige les secrets Cloudflare Pages `APP_ACCESS_CLIENT_ID` et `APP_ACCESS_CLIENT_SECRET` (jeton de service Access) ; sans eux, elle ne fait rien. Tests : `tests/app-forward.test.js`.
 - `site/functions/api/diagnostic.js` : envoi facultatif du Snapshot (Resend), uniquement avec le consentement du visiteur.
 - `tests/` : tests automatiques (`node --test tests/*.test.js`) et test de bout en bout (`tests/e2e/coi.e2e.js`, nécessite Playwright et un serveur local).
 - `newsletter/` : mode d'emploi et modèles de la lettre MAIORIS Insights (non publié).

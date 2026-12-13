@@ -9,6 +9,7 @@
  */
 import { json, clean, cleanText } from "../_lib/util.js";
 import { pdfAttachment, pdfName } from "../_lib/pdf.js";
+import { forwardToApp, fromPartners } from "../_lib/app-forward.js";
 
 const ALLOWED_ORIGINS = ["https://maioris.net", "https://www.maioris.net"];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -31,7 +32,7 @@ const ACK = {
         text: (n) => `Hello ${n},\n\nWe have received your request and we read it personally. We will reply by email to propose a first conversation.\n\nIf you would rather not wait, you can book a 30 minute strategic conversation directly: ${BOOKING}\n\nMAIORIS Group\nhello@maioris.net` },
 };
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   const origin = request.headers.get("Origin");
   if (origin && !ALLOWED_ORIGINS.includes(origin) && !origin.endsWith(".pages.dev")) return json({ ok: false, error: "origin" }, 403);
   const len = parseInt(request.headers.get("Content-Length") || "0", 10);
@@ -90,5 +91,6 @@ export async function onRequestPost({ request, env }) {
     const a = ACK[lang];
     await fetch("https://api.resend.com/emails", { method: "POST", headers, body: JSON.stringify({ from: env.CONTACT_FROM, to: [f.email], reply_to: env.CONTACT_TO, subject: a.subject, text: a.text(f.firstname) }) });
   } catch { /* la demande est déjà transmise */ }
+  forwardToApp({ env, waitUntil }, fromPartners(f, lang)); // copie vers le back-office : jamais bloquante
   return json({ ok: true, ref });
 }
