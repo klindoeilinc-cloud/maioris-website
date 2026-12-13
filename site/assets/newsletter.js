@@ -17,7 +17,7 @@
     btn.disabled = true; say(form.dataset.sending, "");
     fetch("/api/subscribe", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: email.value.trim(), consent: true, lang: form.dataset.lang, website: form.querySelector("input[name=website]").value })
+      body: JSON.stringify({ email: email.value.trim(), consent: true, consent_text: (form.querySelector(".nl-consent span") || {}).textContent || "", lang: form.dataset.lang, website: form.querySelector("input[name=website]").value })
     }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok, status: r.status }; }); })
       .then(function (res) {
         if (res.ok) { say(form.dataset.ok, "ok"); form.reset(); }

@@ -15,3 +15,13 @@
 
 /api/*
   Cache-Control: no-store
+
+/unsubscribe
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
+
+# Script d'inscription non versionné : il doit pouvoir être renouvelé (le texte de consentement est envoyé avec l'inscription)
+/assets/newsletter.js
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
