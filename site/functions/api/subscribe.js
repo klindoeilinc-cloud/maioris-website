@@ -16,6 +16,7 @@
  */
 import { pdfAttachment, pdfName } from "../_lib/pdf.js";
 import { forwardToApp, fromSubscribe } from "../_lib/app-forward.js";
+import { resolveConsentText } from "../_lib/consent-texts.js";
 
 const ALLOWED_ORIGINS = ["https://maioris.net", "https://www.maioris.net"];
 
@@ -112,6 +113,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
       });
     } catch { /* ignoré */ }
   }
-  forwardToApp({ env, waitUntil }, fromSubscribe({ email, lang })); // copie vers le back-office : jamais bloquante
+  // Copie vers le back-office : jamais bloquante. Le texte de consentement n'est transmis que s'il est identique à un libellé connu.
+  forwardToApp({ env, waitUntil }, fromSubscribe({ email, lang, consentText: resolveConsentText(lang, data.consent_text) }));
   return json({ ok: true });
 }

@@ -98,4 +98,8 @@ export const fromDiagnostic = ({ toolKey, toolName, version, confidence, lang, n
   source: "diagnostic", lang, name, email, org: company, message: `Diagnostic envoyé depuis le site : ${toolName}.`,
   payload: { outil: toolKey, version, confiance: confidence, indicateurs: indicators, evaluation_id: evaluationId },
 });
-export const fromSubscribe = ({ email, lang }) => ({ source: "subscribe", lang, email });
+/** `consentText` : le texte exact que la personne a vu et coché (voir consent-texts.js). Sans lui, aucun abonnement n'est créé dans l'application. */
+export const fromSubscribe = ({ email, lang, consentText }) => ({
+  source: "subscribe", lang, email,
+  payload: consentText ? { consent_text: consentText } : undefined,
+});
